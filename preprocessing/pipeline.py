@@ -197,28 +197,28 @@ def handle_missing_values(
     if numerical_strategy == "mean":
         for c in num_cols:
             if c in df.columns:
-                df[c].fillna(df[c].mean(), inplace=True)
+                df[c] = df[c].fillna(df[c].mean())
     elif numerical_strategy == "median":
         for c in num_cols:
             if c in df.columns:
-                df[c].fillna(df[c].median(), inplace=True)
+                df[c] = df[c].fillna(df[c].median())
     elif numerical_strategy == "constant":
         for c in num_cols:
             if c in df.columns:
-                df[c].fillna(0.0, inplace=True)
+                df[c] = df[c].fillna(0.0)
 
     # Categorical
     if categorical_strategy == "mode":
         for c in cat_cols:
             if c in df.columns:
                 if not df[c].mode().empty:
-                    df[c].fillna(df[c].mode()[0], inplace=True)
+                    df[c] = df[c].fillna(df[c].mode()[0])
                 else:
-                    df[c].fillna("unknown", inplace=True)
+                    df[c] = df[c].fillna("unknown")
     elif categorical_strategy == "constant":
         for c in cat_cols:
             if c in df.columns:
-                df[c].fillna("missing", inplace=True)
+                df[c] = df[c].fillna("missing")
 
     log.debug(f"Missing values after handling: {df.isnull().sum().sum()}")
     return df
@@ -515,10 +515,18 @@ def preprocess_for_ml(
     if "experiment_id" in feature_cols:
         feature_cols.remove("experiment_id")
 
-    # Convert cpu_load and memory_available_kb to numeric if they're strings
-    for col in ["cpu_load", "memory_available_kb"]:
-        if col in feature_cols and df[col].dtype == "object":
+    # Convert all object columns to numeric, coerce errors to NaN
+    for col in feature_cols:
+        if col in df.columns and df[col].dtype == "object":
             df[col] = pd.to_numeric(df[col], errors="coerce")
+            log.debug(f"Converted column {col} from object to numeric")
+
+    # Filter out any columns that are still non-numeric
+    numeric_cols = df[feature_cols].select_dtypes(include=[np.number]).columns.tolist()
+    if len(numeric_cols) < len(feature_cols):
+        dropped = set(feature_cols) - set(numeric_cols)
+        log.warning(f"Dropping non-numeric columns: {dropped}")
+        feature_cols = numeric_cols
 
     # 6b. Add experiment_id back for the split
     X = df[feature_cols].copy()
@@ -540,16 +548,20 @@ def preprocess_for_ml(
     )
 
     # Convert experiment_id to numeric if it's still a string
-    if "experiment_id" in X_train.columns and X_train["experiment_id"].dtype == "object":
-        X_train["experiment_id"] = pd.to_numeric(
-            pd.factorize(X_train["experiment_id"])[0], errors="coerce"
-        )
-        X_val["experiment_id"] = pd.to_numeric(
-            pd.factorize(X_val["experiment_id"])[0], errors="coerce"
-        )
-        X_test["experiment_id"] = pd.to_numeric(
-            pd.factorize(X_test["experiment_id"])[0], errors="coerce"
-        )
+    if "experiment_id" in X_train.columns:
+        exp_dtype = str(X_train["experiment_id"].dtype)
+        if exp_dtype in ("object", "str", "string"):
+            # Use LabelEncoder for consistent encoding across splits
+            from sklearn.preprocessing import LabelEncoder
+            le = LabelEncoder()
+            # Fit on all experiment_ids
+            all_exp_ids = pd.concat([X_train["experiment_id"], X_val["experiment_id"], X_test["experiment_id"]])
+            le.fit(all_exp_ids.astype(str))
+            
+            X_train["experiment_id"] = le.transform(X_train["experiment_id"].astype(str))
+            X_val["experiment_id"] = le.transform(X_val["experiment_id"].astype(str))
+            X_test["experiment_id"] = le.transform(X_test["experiment_id"].astype(str))
+            log.debug(f"Converted experiment_id from {exp_dtype} to int64")
 
     # 9. Encode target if categorical
     if y_train.dtype == "object":
