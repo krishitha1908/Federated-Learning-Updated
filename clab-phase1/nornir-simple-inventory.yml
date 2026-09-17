@@ -1,0 +1,31 @@
+---
+APP1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.2
+O1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.8
+O2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.7
+R1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.5
+R2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.9
+SW1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.4

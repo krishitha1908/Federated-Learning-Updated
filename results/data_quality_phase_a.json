@@ -1,0 +1,1326 @@
+[
+  {
+    "file": "telemetry/data/fault_latency_50ms.csv",
+    "validated_at": "2026-09-17T12:34:10.919451",
+    "overall": "PASS",
+    "summary": {
+      "pass": 23,
+      "warn": 0,
+      "fail": 0,
+      "skip": 0,
+      "total_rows": 110
+    },
+    "checks": [
+      {
+        "status": "PASS",
+        "message": "File exists (14.6 KB)",
+        "details": null,
+        "check": "file_exists"
+      },
+      {
+        "status": "PASS",
+        "message": "Loaded 110 rows, 17 columns",
+        "details": null,
+        "check": "file_readable"
+      },
+      {
+        "status": "PASS",
+        "message": "All required columns present (enhanced schema)",
+        "details": {
+          "schema": "enhanced",
+          "extra_columns": []
+        },
+        "check": "schema"
+      },
+      {
+        "status": "PASS",
+        "message": "110 rows (minimum 10)",
+        "details": null,
+        "check": "record_count"
+      },
+      {
+        "status": "PASS",
+        "message": "No missing values",
+        "details": null,
+        "check": "missing_values"
+      },
+      {
+        "status": "PASS",
+        "message": "All 110 timestamps parsed",
+        "details": null,
+        "check": "timestamp_parsing"
+      },
+      {
+        "status": "PASS",
+        "message": "Timestamps are in chronological order",
+        "details": null,
+        "check": "timestamp_ordering"
+      },
+      {
+        "status": "PASS",
+        "message": "No large gaps. Median gap: 3.20s",
+        "details": null,
+        "check": "timestamp_gaps"
+      },
+      {
+        "status": "PASS",
+        "message": "Collection spans 291s (2026-09-17T12:21:32.560544 \u2192 2026-09-17T12:26:23.957474)",
+        "details": null,
+        "check": "collection_span"
+      },
+      {
+        "status": "PASS",
+        "message": "All 6 expected nodes present",
+        "details": {
+          "unexpected": []
+        },
+        "check": "node_coverage"
+      },
+      {
+        "status": "PASS",
+        "message": "All expected interfaces present",
+        "details": null,
+        "check": "interface_coverage"
+      },
+      {
+        "status": "PASS",
+        "message": "Fault label distribution",
+        "details": {
+          "latency_50ms": "110 (100.0%)"
+        },
+        "check": "fault_labels"
+      },
+      {
+        "status": "PASS",
+        "message": "No all-zero counter rows",
+        "details": null,
+        "check": "zero_counters"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_errors"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_errors"
+      },
+      {
+        "status": "PASS",
+        "message": "All values valid. Mean loss: 0.0% (sentinels: 0)",
+        "details": {
+          "mean_loss_pct": 0.0,
+          "sentinel_rows": 0,
+          "valid_rows": 110
+        },
+        "check": "packet_loss_range"
+      },
+      {
+        "status": "PASS",
+        "message": "All values valid. Mean latency: 49.303ms (sentinels: 0)",
+        "details": {
+          "mean_latency_ms": 49.303,
+          "sentinel_rows": 0
+        },
+        "check": "latency_range"
+      },
+      {
+        "status": "PASS",
+        "message": "cpu_load values in reasonable range",
+        "details": null,
+        "check": "cpu_range"
+      },
+      {
+        "status": "PASS",
+        "message": "memory_available_kb looks reasonable",
+        "details": null,
+        "check": "memory_range"
+      },
+      {
+        "status": "PASS",
+        "message": "No duplicate (timestamp, node, interface) rows",
+        "details": null,
+        "check": "duplicates"
+      },
+      {
+        "status": "PASS",
+        "message": "Single experiment_id: latency_50ms_001",
+        "details": null,
+        "check": "experiment_id"
+      }
+    ]
+  },
+  {
+    "file": "telemetry/data/fault_packet_loss_10.csv",
+    "validated_at": "2026-09-17T12:34:10.923741",
+    "overall": "PASS",
+    "summary": {
+      "pass": 23,
+      "warn": 0,
+      "fail": 0,
+      "skip": 0,
+      "total_rows": 130
+    },
+    "checks": [
+      {
+        "status": "PASS",
+        "message": "File exists (17.4 KB)",
+        "details": null,
+        "check": "file_exists"
+      },
+      {
+        "status": "PASS",
+        "message": "Loaded 130 rows, 17 columns",
+        "details": null,
+        "check": "file_readable"
+      },
+      {
+        "status": "PASS",
+        "message": "All required columns present (enhanced schema)",
+        "details": {
+          "schema": "enhanced",
+          "extra_columns": []
+        },
+        "check": "schema"
+      },
+      {
+        "status": "PASS",
+        "message": "130 rows (minimum 10)",
+        "details": null,
+        "check": "record_count"
+      },
+      {
+        "status": "PASS",
+        "message": "No missing values",
+        "details": null,
+        "check": "missing_values"
+      },
+      {
+        "status": "PASS",
+        "message": "All 130 timestamps parsed",
+        "details": null,
+        "check": "timestamp_parsing"
+      },
+      {
+        "status": "PASS",
+        "message": "Timestamps are in chronological order",
+        "details": null,
+        "check": "timestamp_ordering"
+      },
+      {
+        "status": "PASS",
+        "message": "No large gaps. Median gap: 2.53s",
+        "details": null,
+        "check": "timestamp_gaps"
+      },
+      {
+        "status": "PASS",
+        "message": "Collection spans 303s (2026-09-17T12:03:43.834707 \u2192 2026-09-17T12:08:47.103515)",
+        "details": null,
+        "check": "collection_span"
+      },
+      {
+        "status": "PASS",
+        "message": "All 6 expected nodes present",
+        "details": {
+          "unexpected": []
+        },
+        "check": "node_coverage"
+      },
+      {
+        "status": "PASS",
+        "message": "All expected interfaces present",
+        "details": null,
+        "check": "interface_coverage"
+      },
+      {
+        "status": "PASS",
+        "message": "Fault label distribution",
+        "details": {
+          "packet_loss_10": "130 (100.0%)"
+        },
+        "check": "fault_labels"
+      },
+      {
+        "status": "PASS",
+        "message": "No all-zero counter rows",
+        "details": null,
+        "check": "zero_counters"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_errors"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_errors"
+      },
+      {
+        "status": "PASS",
+        "message": "All values valid. Mean loss: 7.7% (sentinels: 0)",
+        "details": {
+          "mean_loss_pct": 7.69,
+          "sentinel_rows": 0,
+          "valid_rows": 130
+        },
+        "check": "packet_loss_range"
+      },
+      {
+        "status": "PASS",
+        "message": "All values valid. Mean latency: 0.254ms (sentinels: 0)",
+        "details": {
+          "mean_latency_ms": 0.254,
+          "sentinel_rows": 0
+        },
+        "check": "latency_range"
+      },
+      {
+        "status": "PASS",
+        "message": "cpu_load values in reasonable range",
+        "details": null,
+        "check": "cpu_range"
+      },
+      {
+        "status": "PASS",
+        "message": "memory_available_kb looks reasonable",
+        "details": null,
+        "check": "memory_range"
+      },
+      {
+        "status": "PASS",
+        "message": "No duplicate (timestamp, node, interface) rows",
+        "details": null,
+        "check": "duplicates"
+      },
+      {
+        "status": "PASS",
+        "message": "Single experiment_id: packet_loss_10_001",
+        "details": null,
+        "check": "experiment_id"
+      }
+    ]
+  },
+  {
+    "file": "telemetry/data/fault_packet_loss_30.csv",
+    "validated_at": "2026-09-17T12:34:10.926011",
+    "overall": "PASS",
+    "summary": {
+      "pass": 23,
+      "warn": 0,
+      "fail": 0,
+      "skip": 0,
+      "total_rows": 100
+    },
+    "checks": [
+      {
+        "status": "PASS",
+        "message": "File exists (13.5 KB)",
+        "details": null,
+        "check": "file_exists"
+      },
+      {
+        "status": "PASS",
+        "message": "Loaded 100 rows, 17 columns",
+        "details": null,
+        "check": "file_readable"
+      },
+      {
+        "status": "PASS",
+        "message": "All required columns present (enhanced schema)",
+        "details": {
+          "schema": "enhanced",
+          "extra_columns": []
+        },
+        "check": "schema"
+      },
+      {
+        "status": "PASS",
+        "message": "100 rows (minimum 10)",
+        "details": null,
+        "check": "record_count"
+      },
+      {
+        "status": "PASS",
+        "message": "No missing values",
+        "details": null,
+        "check": "missing_values"
+      },
+      {
+        "status": "PASS",
+        "message": "All 100 timestamps parsed",
+        "details": null,
+        "check": "timestamp_parsing"
+      },
+      {
+        "status": "PASS",
+        "message": "Timestamps are in chronological order",
+        "details": null,
+        "check": "timestamp_ordering"
+      },
+      {
+        "status": "PASS",
+        "message": "No large gaps. Median gap: 4.80s",
+        "details": null,
+        "check": "timestamp_gaps"
+      },
+      {
+        "status": "PASS",
+        "message": "Collection spans 294s (2026-09-17T12:09:42.645899 \u2192 2026-09-17T12:14:37.016719)",
+        "details": null,
+        "check": "collection_span"
+      },
+      {
+        "status": "PASS",
+        "message": "All 6 expected nodes present",
+        "details": {
+          "unexpected": []
+        },
+        "check": "node_coverage"
+      },
+      {
+        "status": "PASS",
+        "message": "All expected interfaces present",
+        "details": null,
+        "check": "interface_coverage"
+      },
+      {
+        "status": "PASS",
+        "message": "Fault label distribution",
+        "details": {
+          "packet_loss_30": "100 (100.0%)"
+        },
+        "check": "fault_labels"
+      },
+      {
+        "status": "PASS",
+        "message": "No all-zero counter rows",
+        "details": null,
+        "check": "zero_counters"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_errors"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_errors"
+      },
+      {
+        "status": "PASS",
+        "message": "All values valid. Mean loss: 22.0% (sentinels: 0)",
+        "details": {
+          "mean_loss_pct": 22.0,
+          "sentinel_rows": 0,
+          "valid_rows": 100
+        },
+        "check": "packet_loss_range"
+      },
+      {
+        "status": "PASS",
+        "message": "All values valid. Mean latency: 0.311ms (sentinels: 0)",
+        "details": {
+          "mean_latency_ms": 0.311,
+          "sentinel_rows": 0
+        },
+        "check": "latency_range"
+      },
+      {
+        "status": "PASS",
+        "message": "cpu_load values in reasonable range",
+        "details": null,
+        "check": "cpu_range"
+      },
+      {
+        "status": "PASS",
+        "message": "memory_available_kb looks reasonable",
+        "details": null,
+        "check": "memory_range"
+      },
+      {
+        "status": "PASS",
+        "message": "No duplicate (timestamp, node, interface) rows",
+        "details": null,
+        "check": "duplicates"
+      },
+      {
+        "status": "PASS",
+        "message": "Single experiment_id: packet_loss_30_001",
+        "details": null,
+        "check": "experiment_id"
+      }
+    ]
+  },
+  {
+    "file": "telemetry/data/fault_packet_loss_30_INVALID_backup.csv",
+    "validated_at": "2026-09-17T12:34:10.930346",
+    "overall": "FAIL",
+    "summary": {
+      "pass": 19,
+      "warn": 0,
+      "fail": 1,
+      "skip": 3,
+      "total_rows": 260
+    },
+    "checks": [
+      {
+        "status": "PASS",
+        "message": "File exists (18.5 KB)",
+        "details": null,
+        "check": "file_exists"
+      },
+      {
+        "status": "PASS",
+        "message": "Loaded 260 rows, 10 columns",
+        "details": null,
+        "check": "file_readable"
+      },
+      {
+        "status": "PASS",
+        "message": "All required columns present (legacy schema)",
+        "details": {
+          "schema": "legacy",
+          "extra_columns": [
+            "fault_label"
+          ]
+        },
+        "check": "schema"
+      },
+      {
+        "status": "PASS",
+        "message": "260 rows (minimum 10)",
+        "details": null,
+        "check": "record_count"
+      },
+      {
+        "status": "PASS",
+        "message": "No missing values",
+        "details": null,
+        "check": "missing_values"
+      },
+      {
+        "status": "PASS",
+        "message": "All 260 timestamps parsed",
+        "details": null,
+        "check": "timestamp_parsing"
+      },
+      {
+        "status": "PASS",
+        "message": "Timestamps are in chronological order",
+        "details": null,
+        "check": "timestamp_ordering"
+      },
+      {
+        "status": "PASS",
+        "message": "No large gaps. Median gap: 1.13s",
+        "details": null,
+        "check": "timestamp_gaps"
+      },
+      {
+        "status": "PASS",
+        "message": "Collection spans 303s (2026-09-17T08:16:23.182813 \u2192 2026-09-17T08:21:26.066842)",
+        "details": null,
+        "check": "collection_span"
+      },
+      {
+        "status": "PASS",
+        "message": "All 6 expected nodes present",
+        "details": {
+          "unexpected": []
+        },
+        "check": "node_coverage"
+      },
+      {
+        "status": "PASS",
+        "message": "All expected interfaces present",
+        "details": null,
+        "check": "interface_coverage"
+      },
+      {
+        "status": "PASS",
+        "message": "Fault label distribution",
+        "details": {
+          "packet_loss_30": "260 (100.0%)"
+        },
+        "check": "fault_labels"
+      },
+      {
+        "status": "FAIL",
+        "message": "260 rows (100.0%) have all-zero counters \u2014 likely caused by the /sys/class/net path bug. This dataset should be regenerated.",
+        "details": {
+          "all_zero_rows": 260,
+          "pct": 100.0
+        },
+        "check": "zero_counters"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_errors"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_errors"
+      },
+      {
+        "status": "SKIP",
+        "message": "Column 'packet_loss_percentage' not present",
+        "details": null,
+        "check": "packet_loss_range"
+      },
+      {
+        "status": "SKIP",
+        "message": "Column 'avg_latency_ms' not present",
+        "details": null,
+        "check": "latency_range"
+      },
+      {
+        "status": "PASS",
+        "message": "cpu_load values in reasonable range",
+        "details": null,
+        "check": "cpu_range"
+      },
+      {
+        "status": "PASS",
+        "message": "memory_available_kb looks reasonable",
+        "details": null,
+        "check": "memory_range"
+      },
+      {
+        "status": "PASS",
+        "message": "No duplicate (timestamp, node, interface) rows",
+        "details": null,
+        "check": "duplicates"
+      },
+      {
+        "status": "SKIP",
+        "message": "No experiment_id column (legacy schema)",
+        "details": null,
+        "check": "experiment_id"
+      }
+    ]
+  },
+  {
+    "file": "telemetry/data/fault_packet_loss_50.csv",
+    "validated_at": "2026-09-17T12:34:10.934165",
+    "overall": "PASS",
+    "summary": {
+      "pass": 23,
+      "warn": 0,
+      "fail": 0,
+      "skip": 0,
+      "total_rows": 80
+    },
+    "checks": [
+      {
+        "status": "PASS",
+        "message": "File exists (10.9 KB)",
+        "details": null,
+        "check": "file_exists"
+      },
+      {
+        "status": "PASS",
+        "message": "Loaded 80 rows, 17 columns",
+        "details": null,
+        "check": "file_readable"
+      },
+      {
+        "status": "PASS",
+        "message": "All required columns present (enhanced schema)",
+        "details": {
+          "schema": "enhanced",
+          "extra_columns": []
+        },
+        "check": "schema"
+      },
+      {
+        "status": "PASS",
+        "message": "80 rows (minimum 10)",
+        "details": null,
+        "check": "record_count"
+      },
+      {
+        "status": "PASS",
+        "message": "No missing values",
+        "details": null,
+        "check": "missing_values"
+      },
+      {
+        "status": "PASS",
+        "message": "All 80 timestamps parsed",
+        "details": null,
+        "check": "timestamp_parsing"
+      },
+      {
+        "status": "PASS",
+        "message": "Timestamps are in chronological order",
+        "details": null,
+        "check": "timestamp_ordering"
+      },
+      {
+        "status": "PASS",
+        "message": "No large gaps. Median gap: 5.01s",
+        "details": null,
+        "check": "timestamp_gaps"
+      },
+      {
+        "status": "PASS",
+        "message": "Collection spans 288s (2026-09-17T12:15:41.367634 \u2192 2026-09-17T12:20:29.305882)",
+        "details": null,
+        "check": "collection_span"
+      },
+      {
+        "status": "PASS",
+        "message": "All 6 expected nodes present",
+        "details": {
+          "unexpected": []
+        },
+        "check": "node_coverage"
+      },
+      {
+        "status": "PASS",
+        "message": "All expected interfaces present",
+        "details": null,
+        "check": "interface_coverage"
+      },
+      {
+        "status": "PASS",
+        "message": "Fault label distribution",
+        "details": {
+          "packet_loss_50": "80 (100.0%)"
+        },
+        "check": "fault_labels"
+      },
+      {
+        "status": "PASS",
+        "message": "No all-zero counter rows",
+        "details": null,
+        "check": "zero_counters"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_errors"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_errors"
+      },
+      {
+        "status": "PASS",
+        "message": "All values valid. Mean loss: 35.0% (sentinels: 0)",
+        "details": {
+          "mean_loss_pct": 35.0,
+          "sentinel_rows": 0,
+          "valid_rows": 80
+        },
+        "check": "packet_loss_range"
+      },
+      {
+        "status": "PASS",
+        "message": "All values valid. Mean latency: 0.390ms (sentinels: 0)",
+        "details": {
+          "mean_latency_ms": 0.39,
+          "sentinel_rows": 0
+        },
+        "check": "latency_range"
+      },
+      {
+        "status": "PASS",
+        "message": "cpu_load values in reasonable range",
+        "details": null,
+        "check": "cpu_range"
+      },
+      {
+        "status": "PASS",
+        "message": "memory_available_kb looks reasonable",
+        "details": null,
+        "check": "memory_range"
+      },
+      {
+        "status": "PASS",
+        "message": "No duplicate (timestamp, node, interface) rows",
+        "details": null,
+        "check": "duplicates"
+      },
+      {
+        "status": "PASS",
+        "message": "Single experiment_id: packet_loss_50_001",
+        "details": null,
+        "check": "experiment_id"
+      }
+    ]
+  },
+  {
+    "file": "telemetry/data/normal_telemetry.csv",
+    "validated_at": "2026-09-17T12:34:10.942163",
+    "overall": "WARN",
+    "summary": {
+      "pass": 17,
+      "warn": 2,
+      "fail": 0,
+      "skip": 4,
+      "total_rows": 430
+    },
+    "checks": [
+      {
+        "status": "PASS",
+        "message": "File exists (35.2 KB)",
+        "details": null,
+        "check": "file_exists"
+      },
+      {
+        "status": "PASS",
+        "message": "Loaded 430 rows, 9 columns",
+        "details": null,
+        "check": "file_readable"
+      },
+      {
+        "status": "PASS",
+        "message": "All required columns present (legacy schema)",
+        "details": {
+          "schema": "legacy",
+          "extra_columns": []
+        },
+        "check": "schema"
+      },
+      {
+        "status": "PASS",
+        "message": "430 rows (minimum 10)",
+        "details": null,
+        "check": "record_count"
+      },
+      {
+        "status": "PASS",
+        "message": "No missing values",
+        "details": null,
+        "check": "missing_values"
+      },
+      {
+        "status": "PASS",
+        "message": "All 430 timestamps parsed",
+        "details": null,
+        "check": "timestamp_parsing"
+      },
+      {
+        "status": "PASS",
+        "message": "Timestamps are in chronological order",
+        "details": null,
+        "check": "timestamp_ordering"
+      },
+      {
+        "status": "WARN",
+        "message": "1 large gap(s) detected (>4s)",
+        "details": {
+          "median_gap_s": 1.48,
+          "large_gaps": [
+            [
+              256,
+              72340.7
+            ]
+          ]
+        },
+        "check": "timestamp_gaps"
+      },
+      {
+        "status": "PASS",
+        "message": "Collection spans 72996s (2026-09-16T15:42:05.837025 \u2192 2026-09-17T11:58:41.380483)",
+        "details": null,
+        "check": "collection_span"
+      },
+      {
+        "status": "PASS",
+        "message": "All 6 expected nodes present",
+        "details": {
+          "unexpected": [
+            "normal_001"
+          ]
+        },
+        "check": "node_coverage"
+      },
+      {
+        "status": "PASS",
+        "message": "All expected interfaces present",
+        "details": null,
+        "check": "interface_coverage"
+      },
+      {
+        "status": "SKIP",
+        "message": "No fault_label column (legacy schema)",
+        "details": null,
+        "check": "fault_labels"
+      },
+      {
+        "status": "PASS",
+        "message": "No all-zero counter rows",
+        "details": null,
+        "check": "zero_counters"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_errors"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_errors"
+      },
+      {
+        "status": "SKIP",
+        "message": "Column 'packet_loss_percentage' not present",
+        "details": null,
+        "check": "packet_loss_range"
+      },
+      {
+        "status": "SKIP",
+        "message": "Column 'avg_latency_ms' not present",
+        "details": null,
+        "check": "latency_range"
+      },
+      {
+        "status": "PASS",
+        "message": "cpu_load values in reasonable range",
+        "details": null,
+        "check": "cpu_range"
+      },
+      {
+        "status": "PASS",
+        "message": "memory_available_kb looks reasonable",
+        "details": null,
+        "check": "memory_range"
+      },
+      {
+        "status": "WARN",
+        "message": "64 duplicate (timestamp, node, interface) combinations",
+        "details": {
+          "examples": [
+            "('2026-09-17T11:52:47.739898', 'normal_001', 'O2')",
+            "('2026-09-17T11:52:50.391054', 'normal_001', 'R1')",
+            "('2026-09-17T11:52:52.812934', 'normal_001', 'R2')"
+          ]
+        },
+        "check": "duplicates"
+      },
+      {
+        "status": "SKIP",
+        "message": "No experiment_id column (legacy schema)",
+        "details": null,
+        "check": "experiment_id"
+      }
+    ]
+  },
+  {
+    "file": "telemetry/data/normal_telemetry_backup.csv",
+    "validated_at": "2026-09-17T12:34:10.948898",
+    "overall": "PASS",
+    "summary": {
+      "pass": 19,
+      "warn": 0,
+      "fail": 0,
+      "skip": 4,
+      "total_rows": 270
+    },
+    "checks": [
+      {
+        "status": "PASS",
+        "message": "File exists (16.8 KB)",
+        "details": null,
+        "check": "file_exists"
+      },
+      {
+        "status": "PASS",
+        "message": "Loaded 270 rows, 9 columns",
+        "details": null,
+        "check": "file_readable"
+      },
+      {
+        "status": "PASS",
+        "message": "All required columns present (legacy schema)",
+        "details": {
+          "schema": "legacy",
+          "extra_columns": []
+        },
+        "check": "schema"
+      },
+      {
+        "status": "PASS",
+        "message": "270 rows (minimum 10)",
+        "details": null,
+        "check": "record_count"
+      },
+      {
+        "status": "PASS",
+        "message": "No missing values",
+        "details": null,
+        "check": "missing_values"
+      },
+      {
+        "status": "PASS",
+        "message": "All 270 timestamps parsed",
+        "details": null,
+        "check": "timestamp_parsing"
+      },
+      {
+        "status": "PASS",
+        "message": "Timestamps are in chronological order",
+        "details": null,
+        "check": "timestamp_ordering"
+      },
+      {
+        "status": "PASS",
+        "message": "No large gaps. Median gap: 1.01s",
+        "details": null,
+        "check": "timestamp_gaps"
+      },
+      {
+        "status": "PASS",
+        "message": "Collection spans 299s (2026-09-16T15:42:05.837025 \u2192 2026-09-16T15:47:05.152236)",
+        "details": null,
+        "check": "collection_span"
+      },
+      {
+        "status": "PASS",
+        "message": "All 6 expected nodes present",
+        "details": {
+          "unexpected": []
+        },
+        "check": "node_coverage"
+      },
+      {
+        "status": "PASS",
+        "message": "All expected interfaces present",
+        "details": null,
+        "check": "interface_coverage"
+      },
+      {
+        "status": "SKIP",
+        "message": "No fault_label column (legacy schema)",
+        "details": null,
+        "check": "fault_labels"
+      },
+      {
+        "status": "PASS",
+        "message": "No all-zero counter rows",
+        "details": null,
+        "check": "zero_counters"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_errors"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_errors"
+      },
+      {
+        "status": "SKIP",
+        "message": "Column 'packet_loss_percentage' not present",
+        "details": null,
+        "check": "packet_loss_range"
+      },
+      {
+        "status": "SKIP",
+        "message": "Column 'avg_latency_ms' not present",
+        "details": null,
+        "check": "latency_range"
+      },
+      {
+        "status": "PASS",
+        "message": "cpu_load values in reasonable range",
+        "details": null,
+        "check": "cpu_range"
+      },
+      {
+        "status": "PASS",
+        "message": "memory_available_kb looks reasonable",
+        "details": null,
+        "check": "memory_range"
+      },
+      {
+        "status": "PASS",
+        "message": "No duplicate (timestamp, node, interface) rows",
+        "details": null,
+        "check": "duplicates"
+      },
+      {
+        "status": "SKIP",
+        "message": "No experiment_id column (legacy schema)",
+        "details": null,
+        "check": "experiment_id"
+      }
+    ]
+  },
+  {
+    "file": "telemetry/data/recovery_telemetry.csv",
+    "validated_at": "2026-09-17T12:34:10.953098",
+    "overall": "PASS",
+    "summary": {
+      "pass": 23,
+      "warn": 0,
+      "fail": 0,
+      "skip": 0,
+      "total_rows": 40
+    },
+    "checks": [
+      {
+        "status": "PASS",
+        "message": "File exists (4.9 KB)",
+        "details": null,
+        "check": "file_exists"
+      },
+      {
+        "status": "PASS",
+        "message": "Loaded 40 rows, 17 columns",
+        "details": null,
+        "check": "file_readable"
+      },
+      {
+        "status": "PASS",
+        "message": "All required columns present (enhanced schema)",
+        "details": {
+          "schema": "enhanced",
+          "extra_columns": []
+        },
+        "check": "schema"
+      },
+      {
+        "status": "PASS",
+        "message": "40 rows (minimum 10)",
+        "details": null,
+        "check": "record_count"
+      },
+      {
+        "status": "PASS",
+        "message": "No missing values",
+        "details": null,
+        "check": "missing_values"
+      },
+      {
+        "status": "PASS",
+        "message": "All 40 timestamps parsed",
+        "details": null,
+        "check": "timestamp_parsing"
+      },
+      {
+        "status": "PASS",
+        "message": "Timestamps are in chronological order",
+        "details": null,
+        "check": "timestamp_ordering"
+      },
+      {
+        "status": "PASS",
+        "message": "No large gaps. Median gap: 5.01s",
+        "details": null,
+        "check": "timestamp_gaps"
+      },
+      {
+        "status": "PASS",
+        "message": "Collection spans 136s (2026-09-17T12:27:03.072330 \u2192 2026-09-17T12:29:18.612938)",
+        "details": null,
+        "check": "collection_span"
+      },
+      {
+        "status": "PASS",
+        "message": "All 6 expected nodes present",
+        "details": {
+          "unexpected": []
+        },
+        "check": "node_coverage"
+      },
+      {
+        "status": "PASS",
+        "message": "All expected interfaces present",
+        "details": null,
+        "check": "interface_coverage"
+      },
+      {
+        "status": "PASS",
+        "message": "Fault label distribution",
+        "details": {
+          "normal": "40 (100.0%)"
+        },
+        "check": "fault_labels"
+      },
+      {
+        "status": "PASS",
+        "message": "No all-zero counter rows",
+        "details": null,
+        "check": "zero_counters"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_errors"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_errors"
+      },
+      {
+        "status": "PASS",
+        "message": "All values valid. Mean loss: 0.0% (sentinels: 0)",
+        "details": {
+          "mean_loss_pct": 0.0,
+          "sentinel_rows": 0,
+          "valid_rows": 40
+        },
+        "check": "packet_loss_range"
+      },
+      {
+        "status": "PASS",
+        "message": "All values valid. Mean latency: 0.303ms (sentinels: 0)",
+        "details": {
+          "mean_latency_ms": 0.303,
+          "sentinel_rows": 0
+        },
+        "check": "latency_range"
+      },
+      {
+        "status": "PASS",
+        "message": "cpu_load values in reasonable range",
+        "details": null,
+        "check": "cpu_range"
+      },
+      {
+        "status": "PASS",
+        "message": "memory_available_kb looks reasonable",
+        "details": null,
+        "check": "memory_range"
+      },
+      {
+        "status": "PASS",
+        "message": "No duplicate (timestamp, node, interface) rows",
+        "details": null,
+        "check": "duplicates"
+      },
+      {
+        "status": "PASS",
+        "message": "Single experiment_id: recovery_001",
+        "details": null,
+        "check": "experiment_id"
+      }
+    ]
+  }
+]

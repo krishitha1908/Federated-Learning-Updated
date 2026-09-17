@@ -1,0 +1,101 @@
+{
+  "name": "test",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "clab",
+        "bridge": "br-50ea9bf8ddcf",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "ipv6-subnet": "3fff:172:20:20::/64",
+        "ipv6-gw": "3fff:172:20:20::1",
+        "external-access": true
+      }
+    }
+  },
+  "ssh-pub-keys": [],
+  "nodes": {
+    "node1": {
+      "index": "0",
+      "shortname": "node1",
+      "longname": "clab-test-node1",
+      "fqdn": "node1.test.io",
+      "group": "",
+      "labdir": "/home/krishitha1908/network_fault_fl/clab-test/node1",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.2",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::2",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-50ea9bf8ddcf",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/krishitha1908/network_fault_fl/clab-test/node1",
+        "clab-node-longname": "clab-test-node1",
+        "clab-node-name": "node1",
+        "clab-node-type": "",
+        "clab-owner": "krishitha1908",
+        "clab-topo-file": "/home/krishitha1908/network_fault_fl/test.clab.yml",
+        "containerlab": "test"
+      },
+      "port-bindings": [
+      ]
+    },
+    "node2": {
+      "index": "1",
+      "shortname": "node2",
+      "longname": "clab-test-node2",
+      "fqdn": "node2.test.io",
+      "group": "",
+      "labdir": "/home/krishitha1908/network_fault_fl/clab-test/node2",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.3",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::3",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-50ea9bf8ddcf",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/krishitha1908/network_fault_fl/clab-test/node2",
+        "clab-node-longname": "clab-test-node2",
+        "clab-node-name": "node2",
+        "clab-node-type": "",
+        "clab-owner": "krishitha1908",
+        "clab-topo-file": "/home/krishitha1908/network_fault_fl/test.clab.yml",
+        "containerlab": "test"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "node1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:57:95:c1",
+          "peer": "z"
+        },
+        "z": {
+          "node": "node2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:1c:e7:1f",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}

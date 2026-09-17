@@ -1,0 +1,13 @@
+experiment_id:     normal_001
+description:       Baseline normal network — no fault injected
+fault_type:        none
+fault_value:       0
+target_node:       O1
+target_interface:  eth1
+duration_seconds:  300
+poll_interval:     5
+ping_count:        5
+output_file:       telemetry/data/normal_telemetry.csv
+source_container:  clab-phase1-O1
+destination_ip:    10.0.5.2
+overwrite_output:  false

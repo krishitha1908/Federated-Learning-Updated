@@ -1,0 +1,152 @@
+{
+  "timestamp": "2026-09-17T20:46:15.053748",
+  "tradeoff_results": [
+    {
+      "epsilon": 0.5,
+      "delta": 3.3333333333333337e-06,
+      "cent_accuracy": 1.0,
+      "federated_accuracy": 1.0,
+      "accuracy_diff": 0.0,
+      "cent_precision": 1.0,
+      "federated_precision": 0,
+      "cent_recall": 1.0,
+      "federated_recall": 0,
+      "cent_f1": 1.0,
+      "federated_f1": 0,
+      "cent_f1_macro": 0,
+      "federated_f1_macro": 1.0,
+      "privacy_loss": 6.805768876819169
+    },
+    {
+      "epsilon": 1.0,
+      "delta": 3.3333333333333337e-06,
+      "cent_accuracy": 1.0,
+      "federated_accuracy": 1.0,
+      "accuracy_diff": 0.0,
+      "cent_precision": 1.0,
+      "federated_precision": 0,
+      "cent_recall": 1.0,
+      "federated_recall": 0,
+      "cent_f1": 1.0,
+      "federated_f1": 0,
+      "cent_f1_macro": 0,
+      "federated_f1_macro": 1.0,
+      "privacy_loss": 13.611537753638338
+    },
+    {
+      "epsilon": 2.0,
+      "delta": 3.3333333333333337e-06,
+      "cent_accuracy": 1.0,
+      "federated_accuracy": 1.0,
+      "accuracy_diff": 0.0,
+      "cent_precision": 1.0,
+      "federated_precision": 0,
+      "cent_recall": 1.0,
+      "federated_recall": 0,
+      "cent_f1": 1.0,
+      "federated_f1": 0,
+      "cent_f1_macro": 0,
+      "federated_f1_macro": 1.0,
+      "privacy_loss": 27.223075507276675
+    }
+  ],
+  "tradeoff_curve": [
+    {
+      "epsilon": 0.5,
+      "delta": 3.3333333333333337e-06,
+      "cent_accuracy": 1.0,
+      "federated_accuracy": 1.0,
+      "accuracy_diff": 0.0,
+      "cent_precision": 1.0,
+      "federated_precision": 0,
+      "cent_recall": 1.0,
+      "federated_recall": 0,
+      "cent_f1": 1.0,
+      "federated_f1": 0,
+      "cent_f1_macro": 0,
+      "federated_f1_macro": 1.0,
+      "privacy_loss": 6.805768876819169
+    },
+    {
+      "epsilon": 1.0,
+      "delta": 3.3333333333333337e-06,
+      "cent_accuracy": 1.0,
+      "federated_accuracy": 1.0,
+      "accuracy_diff": 0.0,
+      "cent_precision": 1.0,
+      "federated_precision": 0,
+      "cent_recall": 1.0,
+      "federated_recall": 0,
+      "cent_f1": 1.0,
+      "federated_f1": 0,
+      "cent_f1_macro": 0,
+      "federated_f1_macro": 1.0,
+      "privacy_loss": 13.611537753638338
+    },
+    {
+      "epsilon": 2.0,
+      "delta": 3.3333333333333337e-06,
+      "cent_accuracy": 1.0,
+      "federated_accuracy": 1.0,
+      "accuracy_diff": 0.0,
+      "cent_precision": 1.0,
+      "federated_precision": 0,
+      "cent_recall": 1.0,
+      "federated_recall": 0,
+      "cent_f1": 1.0,
+      "federated_f1": 0,
+      "cent_f1_macro": 0,
+      "federated_f1_macro": 1.0,
+      "privacy_loss": 27.223075507276675
+    }
+  ],
+  "domain_results": {
+    "1.0": [
+      {
+        "domain_id": "optical_domain",
+        "domain_name": "Optical Domain",
+        "accuracy": 1.0,
+        "precision": 0,
+        "recall": 0,
+        "f1_score": 0,
+        "test_samples": 26
+      },
+      {
+        "domain_id": "mpls_domain",
+        "domain_name": "IP/MPLS Domain",
+        "accuracy": 1.0,
+        "precision": 0,
+        "recall": 0,
+        "f1_score": 0,
+        "test_samples": 20
+      },
+      {
+        "domain_id": "datacenter_domain",
+        "domain_name": "Datacenter Domain",
+        "accuracy": 1.0,
+        "precision": 0,
+        "recall": 0,
+        "f1_score": 0,
+        "test_samples": 16
+      },
+      {
+        "domain_id": "application_domain",
+        "domain_name": "Application Domain",
+        "accuracy": 1.0,
+        "precision": 0,
+        "recall": 0,
+        "f1_score": 0,
+        "test_samples": 22
+      },
+      {
+        "domain_id": "recovery_domain",
+        "domain_name": "Recovery Domain",
+        "accuracy": 1.0,
+        "precision": 0,
+        "recall": 0,
+        "f1_score": 0,
+        "test_samples": 8
+      }
+    ]
+  }
+}

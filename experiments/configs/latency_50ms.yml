@@ -1,0 +1,14 @@
+experiment_id:     latency_50ms_001
+description:       50ms added latency on O1 eth1 — Phase A basic fault
+fault_type:        latency
+fault_value:       50
+jitter_ms:         5
+target_node:       O1
+target_interface:  eth1
+duration_seconds:  300
+poll_interval:     5
+ping_count:        5
+output_file:       telemetry/data/fault_latency_50ms.csv
+source_container:  clab-phase1-O1
+destination_ip:    10.0.5.2
+overwrite_output:  true

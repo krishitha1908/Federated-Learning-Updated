@@ -1,0 +1,480 @@
+[
+  {
+    "file": "telemetry/data/fault_packet_loss_30.csv",
+    "validated_at": "2026-09-17T11:27:18.101328",
+    "overall": "FAIL",
+    "summary": {
+      "pass": 19,
+      "warn": 0,
+      "fail": 1,
+      "skip": 3,
+      "total_rows": 260
+    },
+    "checks": [
+      {
+        "status": "PASS",
+        "message": "File exists (18.5 KB)",
+        "details": null,
+        "check": "file_exists"
+      },
+      {
+        "status": "PASS",
+        "message": "Loaded 260 rows, 10 columns",
+        "details": null,
+        "check": "file_readable"
+      },
+      {
+        "status": "PASS",
+        "message": "All required columns present (legacy schema)",
+        "details": {
+          "schema": "legacy",
+          "extra_columns": [
+            "fault_label"
+          ]
+        },
+        "check": "schema"
+      },
+      {
+        "status": "PASS",
+        "message": "260 rows (minimum 10)",
+        "details": null,
+        "check": "record_count"
+      },
+      {
+        "status": "PASS",
+        "message": "No missing values",
+        "details": null,
+        "check": "missing_values"
+      },
+      {
+        "status": "PASS",
+        "message": "All 260 timestamps parsed",
+        "details": null,
+        "check": "timestamp_parsing"
+      },
+      {
+        "status": "PASS",
+        "message": "Timestamps are in chronological order",
+        "details": null,
+        "check": "timestamp_ordering"
+      },
+      {
+        "status": "PASS",
+        "message": "No large gaps. Median gap: 1.13s",
+        "details": null,
+        "check": "timestamp_gaps"
+      },
+      {
+        "status": "PASS",
+        "message": "Collection spans 303s (2026-09-17T08:16:23.182813 \u2192 2026-09-17T08:21:26.066842)",
+        "details": null,
+        "check": "collection_span"
+      },
+      {
+        "status": "PASS",
+        "message": "All 6 expected nodes present",
+        "details": {
+          "unexpected": []
+        },
+        "check": "node_coverage"
+      },
+      {
+        "status": "PASS",
+        "message": "All expected interfaces present",
+        "details": null,
+        "check": "interface_coverage"
+      },
+      {
+        "status": "PASS",
+        "message": "Fault label distribution",
+        "details": {
+          "packet_loss_30": "260 (100.0%)"
+        },
+        "check": "fault_labels"
+      },
+      {
+        "status": "FAIL",
+        "message": "260 rows (100.0%) have all-zero counters \u2014 likely caused by the /sys/class/net path bug. This dataset should be regenerated.",
+        "details": {
+          "all_zero_rows": 260,
+          "pct": 100.0
+        },
+        "check": "zero_counters"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_errors"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_errors"
+      },
+      {
+        "status": "SKIP",
+        "message": "Column 'packet_loss_percentage' not present",
+        "details": null,
+        "check": "packet_loss_range"
+      },
+      {
+        "status": "SKIP",
+        "message": "Column 'avg_latency_ms' not present",
+        "details": null,
+        "check": "latency_range"
+      },
+      {
+        "status": "PASS",
+        "message": "cpu_load values in reasonable range",
+        "details": null,
+        "check": "cpu_range"
+      },
+      {
+        "status": "PASS",
+        "message": "memory_available_kb looks reasonable",
+        "details": null,
+        "check": "memory_range"
+      },
+      {
+        "status": "PASS",
+        "message": "No duplicate (timestamp, node, interface) rows",
+        "details": null,
+        "check": "duplicates"
+      },
+      {
+        "status": "SKIP",
+        "message": "No experiment_id column (legacy schema)",
+        "details": null,
+        "check": "experiment_id"
+      }
+    ]
+  },
+  {
+    "file": "telemetry/data/normal_telemetry.csv",
+    "validated_at": "2026-09-17T11:27:18.104555",
+    "overall": "PASS",
+    "summary": {
+      "pass": 19,
+      "warn": 0,
+      "fail": 0,
+      "skip": 4,
+      "total_rows": 270
+    },
+    "checks": [
+      {
+        "status": "PASS",
+        "message": "File exists (16.8 KB)",
+        "details": null,
+        "check": "file_exists"
+      },
+      {
+        "status": "PASS",
+        "message": "Loaded 270 rows, 9 columns",
+        "details": null,
+        "check": "file_readable"
+      },
+      {
+        "status": "PASS",
+        "message": "All required columns present (legacy schema)",
+        "details": {
+          "schema": "legacy",
+          "extra_columns": []
+        },
+        "check": "schema"
+      },
+      {
+        "status": "PASS",
+        "message": "270 rows (minimum 10)",
+        "details": null,
+        "check": "record_count"
+      },
+      {
+        "status": "PASS",
+        "message": "No missing values",
+        "details": null,
+        "check": "missing_values"
+      },
+      {
+        "status": "PASS",
+        "message": "All 270 timestamps parsed",
+        "details": null,
+        "check": "timestamp_parsing"
+      },
+      {
+        "status": "PASS",
+        "message": "Timestamps are in chronological order",
+        "details": null,
+        "check": "timestamp_ordering"
+      },
+      {
+        "status": "PASS",
+        "message": "No large gaps. Median gap: 1.01s",
+        "details": null,
+        "check": "timestamp_gaps"
+      },
+      {
+        "status": "PASS",
+        "message": "Collection spans 299s (2026-09-16T15:42:05.837025 \u2192 2026-09-16T15:47:05.152236)",
+        "details": null,
+        "check": "collection_span"
+      },
+      {
+        "status": "PASS",
+        "message": "All 6 expected nodes present",
+        "details": {
+          "unexpected": []
+        },
+        "check": "node_coverage"
+      },
+      {
+        "status": "PASS",
+        "message": "All expected interfaces present",
+        "details": null,
+        "check": "interface_coverage"
+      },
+      {
+        "status": "SKIP",
+        "message": "No fault_label column (legacy schema)",
+        "details": null,
+        "check": "fault_labels"
+      },
+      {
+        "status": "PASS",
+        "message": "No all-zero counter rows",
+        "details": null,
+        "check": "zero_counters"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_errors"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_errors"
+      },
+      {
+        "status": "SKIP",
+        "message": "Column 'packet_loss_percentage' not present",
+        "details": null,
+        "check": "packet_loss_range"
+      },
+      {
+        "status": "SKIP",
+        "message": "Column 'avg_latency_ms' not present",
+        "details": null,
+        "check": "latency_range"
+      },
+      {
+        "status": "PASS",
+        "message": "cpu_load values in reasonable range",
+        "details": null,
+        "check": "cpu_range"
+      },
+      {
+        "status": "PASS",
+        "message": "memory_available_kb looks reasonable",
+        "details": null,
+        "check": "memory_range"
+      },
+      {
+        "status": "PASS",
+        "message": "No duplicate (timestamp, node, interface) rows",
+        "details": null,
+        "check": "duplicates"
+      },
+      {
+        "status": "SKIP",
+        "message": "No experiment_id column (legacy schema)",
+        "details": null,
+        "check": "experiment_id"
+      }
+    ]
+  },
+  {
+    "file": "telemetry/data/normal_telemetry_backup.csv",
+    "validated_at": "2026-09-17T11:27:18.106973",
+    "overall": "PASS",
+    "summary": {
+      "pass": 19,
+      "warn": 0,
+      "fail": 0,
+      "skip": 4,
+      "total_rows": 270
+    },
+    "checks": [
+      {
+        "status": "PASS",
+        "message": "File exists (16.8 KB)",
+        "details": null,
+        "check": "file_exists"
+      },
+      {
+        "status": "PASS",
+        "message": "Loaded 270 rows, 9 columns",
+        "details": null,
+        "check": "file_readable"
+      },
+      {
+        "status": "PASS",
+        "message": "All required columns present (legacy schema)",
+        "details": {
+          "schema": "legacy",
+          "extra_columns": []
+        },
+        "check": "schema"
+      },
+      {
+        "status": "PASS",
+        "message": "270 rows (minimum 10)",
+        "details": null,
+        "check": "record_count"
+      },
+      {
+        "status": "PASS",
+        "message": "No missing values",
+        "details": null,
+        "check": "missing_values"
+      },
+      {
+        "status": "PASS",
+        "message": "All 270 timestamps parsed",
+        "details": null,
+        "check": "timestamp_parsing"
+      },
+      {
+        "status": "PASS",
+        "message": "Timestamps are in chronological order",
+        "details": null,
+        "check": "timestamp_ordering"
+      },
+      {
+        "status": "PASS",
+        "message": "No large gaps. Median gap: 1.01s",
+        "details": null,
+        "check": "timestamp_gaps"
+      },
+      {
+        "status": "PASS",
+        "message": "Collection spans 299s (2026-09-16T15:42:05.837025 \u2192 2026-09-16T15:47:05.152236)",
+        "details": null,
+        "check": "collection_span"
+      },
+      {
+        "status": "PASS",
+        "message": "All 6 expected nodes present",
+        "details": {
+          "unexpected": []
+        },
+        "check": "node_coverage"
+      },
+      {
+        "status": "PASS",
+        "message": "All expected interfaces present",
+        "details": null,
+        "check": "interface_coverage"
+      },
+      {
+        "status": "SKIP",
+        "message": "No fault_label column (legacy schema)",
+        "details": null,
+        "check": "fault_labels"
+      },
+      {
+        "status": "PASS",
+        "message": "No all-zero counter rows",
+        "details": null,
+        "check": "zero_counters"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_packets: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_packets"
+      },
+      {
+        "status": "PASS",
+        "message": "rx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_rx_errors"
+      },
+      {
+        "status": "PASS",
+        "message": "tx_errors: all values >= 0",
+        "details": null,
+        "check": "counter_sanity_tx_errors"
+      },
+      {
+        "status": "SKIP",
+        "message": "Column 'packet_loss_percentage' not present",
+        "details": null,
+        "check": "packet_loss_range"
+      },
+      {
+        "status": "SKIP",
+        "message": "Column 'avg_latency_ms' not present",
+        "details": null,
+        "check": "latency_range"
+      },
+      {
+        "status": "PASS",
+        "message": "cpu_load values in reasonable range",
+        "details": null,
+        "check": "cpu_range"
+      },
+      {
+        "status": "PASS",
+        "message": "memory_available_kb looks reasonable",
+        "details": null,
+        "check": "memory_range"
+      },
+      {
+        "status": "PASS",
+        "message": "No duplicate (timestamp, node, interface) rows",
+        "details": null,
+        "check": "duplicates"
+      },
+      {
+        "status": "SKIP",
+        "message": "No experiment_id column (legacy schema)",
+        "details": null,
+        "check": "experiment_id"
+      }
+    ]
+  }
+]

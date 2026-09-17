@@ -1,0 +1,31 @@
+{
+  "experiment_id": "packet_loss_10_001",
+  "description": "10% packet loss on O1 eth1 \u2014 Phase A basic fault",
+  "fault_type": "packet_loss",
+  "fault_value": 10.0,
+  "fault_label": "packet_loss_10",
+  "target_node": "O1",
+  "target_interface": "eth1",
+  "output_file": "telemetry/data/fault_packet_loss_10.csv",
+  "duration_seconds": 300,
+  "poll_interval": 5,
+  "ping_count": 5,
+  "start_time": "2026-09-17T12:03:12.696227",
+  "end_time": "2026-09-17T12:09:06.955026",
+  "pre_check_loss_pct": 0.0,
+  "pre_check_avg_ms": 0.203,
+  "injection_success": true,
+  "injection_verified": false,
+  "injection_message": "Fault applied. tc='qdisc netem 8001: root refcnt 13 limit 1000 loss 10% seed 14457811261875454682'. Ping: loss=-1.0% avg=-1.00ms. Verified=False",
+  "collection_status": "success",
+  "records_written": 130,
+  "removal_success": true,
+  "recovery_verified": false,
+  "recovery_loss_pct": -1.0,
+  "recovery_avg_ms": -1.0,
+  "overall_status": "success_with_warnings",
+  "errors": [
+    "Fault applied but not verified by ping measurement",
+    "Fault removed but network recovery not confirmed (loss=-1.0%)"
+  ]
+}

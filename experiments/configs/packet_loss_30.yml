@@ -1,0 +1,13 @@
+experiment_id:     packet_loss_30_001
+description:       30% packet loss on O1 eth1 — Phase A basic fault (regenerated)
+fault_type:        packet_loss
+fault_value:       30
+target_node:       O1
+target_interface:  eth1
+duration_seconds:  300
+poll_interval:     5
+ping_count:        5
+output_file:       telemetry/data/fault_packet_loss_30.csv
+source_container:  clab-phase1-O1
+destination_ip:    10.0.5.2
+overwrite_output:  true
