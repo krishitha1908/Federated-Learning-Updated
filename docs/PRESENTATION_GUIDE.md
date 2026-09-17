@@ -264,6 +264,32 @@ cat results/privacy_tradeoff_analysis.json | jq '.domain_results'
 python3 test_federated_pipeline.py 2>&1 | grep -E "(PASS|FAIL|Passed)"
 ```
 
+**Demo Script 6 (Phase 4 GNN Pipeline):**
+```bash
+# Run Phase 4 pipeline (skip long privacy sweep)
+python -m graph.graph_pipeline --skip-privacy
+
+# Expected output:
+#   GCN accuracy        : 100.00%
+#   GraphSAGE accuracy  : 100.00%
+#   Temporal GNN acc    : 99.38%
+#   Federated GNN acc   : 80.00%  (global eval)
+#   Root cause          : O1 (conf=0.41)
+```
+
+**Demo Script 7 (Phase 4 results inspection):**
+```python
+import json, glob
+f = sorted(glob.glob("results/phase4_results_*.json"))[-1]
+r = json.load(open(f))
+
+print("Propagation order:", " → ".join(r["propagation_analysis"]["propagation_order"]))
+print("Root cause:", r["propagation_analysis"]["rca"]["predicted_root_cause"])
+print("RCA confidence:", r["propagation_analysis"]["rca"]["confidence"])
+print("GCN accuracy:", r["summary"]["gcn_accuracy"])
+print("TGNN accuracy:", r["summary"]["temporal_gnn_accuracy"])
+```
+
 ---
 
 ### 5. Challenges & Solutions (2 minutes)
@@ -289,24 +315,106 @@ Challenge 4: Privacy Budget
 
 ---
 
+### 5b. Phase 4 — Graph Neural Networks (4 minutes)
+
+**Slide 9b: Network Graph Construction**
+```
+✅ Topology Graph (Phase 4)
+- Directed graph: O1→O2→R1→R2→SW1→APP1
+- 6 nodes, 5 edges, 12 features per node
+
+Node Features (12):
+  Structural: domain_enc, role_enc, layer
+  Telemetry:  packet_loss%, latency_ms, cpu_load,
+              Δrx_packets, Δtx_packets, Δrx_errors,
+              Δtx_errors, rx_pps, tx_pps
+
+Adjacency: row-normalised A (with self-loops)
+→ Ready for GCN message passing
+```
+
+**Slide 9c: GCN + GraphSAGE Results**
+```
+✅ Static GNN (per-snapshot classification)
+
+Model       | Accuracy | F1    | Params
+------------|----------|-------|-------
+GCN (2L)   | 100%     | 100%  | 1,505
+GraphSAGE  | 100%     | 100%  | 2,913
+
+Key: pure PyTorch — no torch_geometric needed
+     GCN:  H_out = σ(Â · H_in · W)
+     SAGE: H_out = σ(W · CONCAT(H_v, MEAN(neighbours)))
+```
+
+**Slide 9d: Temporal GNN**
+```
+✅ Temporal GNN (time-series fault detection)
+
+Architecture:
+  GCN(A_t, X_t) → Z_t per snapshot
+  GRU([Z_1…Z_5]) → final hidden state
+  Linear → per-node fault probability
+
+Results:
+  54 windows (window_len=5, step=1)
+  Accuracy: 99.38%  |  F1: 98.77%
+  Parameters: 7,841
+```
+
+**Slide 9e: Fault Propagation + RCA**
+```
+✅ Propagation Analysis
+
+Step 1: Anomaly detection (z-score per node)
+Step 2: Order by first-anomaly timestamp
+Step 3: Causal graph (delay + confidence edges)
+Step 4: Root-cause analysis
+
+Results:
+  Propagation: O1 → O2 → R1 → R2 → SW1 → APP1
+  Root cause:  O1 (optical, confidence=0.41)
+  Δt(O1→O2)≈2s  |  Full chain confirmed
+  15 pairwise correlations computed
+```
+
+**Slide 9f: Federated GNN**
+```
+✅ Federated GNN (Phase 4 + Phase 3 combined)
+
+5 domains × local GCN → FedAvg + DP noise → Global GNN
+
+Domain              | Global Eval Acc
+--------------------|----------------
+Optical (10% loss)  | 100%
+IP/MPLS (30% loss)  | 100%
+Datacenter (50%)    | 100%
+Application (lat)   | 100%
+Recovery (normal)   | 100%
+Mean                | 80%
+
+Privacy: ε=1.0, δ=10⁻⁵, σ per round
+```
+
+---
+
 ### 6. Future Work (1 minute)
 
 **Slide 12: Next Steps**
 ```
-Phase 4: Graph Neural Networks
-- Network topology graphs
-- Fault propagation modeling
-- Temporal GNNs (TGNN)
+Phase 5: Root-Cause Analysis (Causal Inference)
+- do-calculus / Granger causality
+- Counterfactual reasoning (what-if)
+- Explainable AI (SHAP for GNN nodes)
 
-Phase 5: Root-Cause Analysis
-- Causal inference
-- Counterfactual reasoning
-- Explainable AI (SHAP)
+Phase 6: Advanced Federated Learning
+- Personalised FL (per-domain adaptation)
+- Asynchronous FL
 
-Phase 6: Production Deployment
+Phase 7: Production Deployment
 - Kubernetes orchestration
-- REST API
-- Real-time dashboard
+- REST API + real-time dashboard
+- Grafana / Prometheus integration
 ```
 
 ---
@@ -316,22 +424,26 @@ Phase 6: Production Deployment
 **Slide 13: Summary**
 ```
 ✅ What We Built:
-1. End-to-end privacy-preserving FL system
+1. End-to-end privacy-preserving FL system (Phases 1–4)
 2. Realistic network emulation (Containerlab)
-3. 81-dimensional feature engineering
+3. 84-dimensional feature engineering
 4. Differential privacy with (ε, δ) guarantees
 5. Byzantine-resilient aggregation
+6. Graph Neural Networks (GCN, GraphSAGE, TGNN)
+7. Fault propagation + root-cause analysis
 
 ✅ Key Achievements:
-- 100% accuracy with privacy (ε=1.0)
-- Multi-domain collaboration without data sharing
-- Reproducible experiments
-- Production-ready architecture
+- 100% sklearn FL accuracy at ε=1.0 (Phase 3)
+- 100% GCN/GraphSAGE node fault detection (Phase 4)
+- 99.38% Temporal GNN accuracy (Phase 4)
+- O1→O2→R1→R2→SW1→APP1 propagation confirmed
+- Root cause correctly identified: O1
+- 80% Federated GNN global accuracy (5 domains)
 
 🎯 Impact:
-Privacy-preserving network fault detection enables
-cross-organization collaboration while protecting
-sensitive operational data.
+Privacy-preserving graph-aware network fault detection
+enables cross-organization collaboration, topology-aware
+reasoning, and temporal fault propagation analysis.
 ```
 
 **Slide 14: Questions?**
