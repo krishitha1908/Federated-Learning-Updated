@@ -1,0 +1,189 @@
+name: phase3-15nodes
+
+topology:
+  nodes:
+    # Layer 1 - Optical Domain (3 nodes)
+    O1:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool
+      env:
+        NODE_ROLE: optical
+        NODE_DOMAIN: optical_domain
+      exec:
+        - ip addr add 10.0.1.1/24 dev eth1
+        - ip route add 10.0.0.0/8 via 10.0.1.254
+    
+    O2:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool
+      env:
+        NODE_ROLE: optical
+        NODE_DOMAIN: optical_domain
+      exec:
+        - ip addr add 10.0.2.1/24 dev eth1
+        - ip route add 10.0.0.0/8 via 10.0.2.254
+    
+    O3:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool
+      env:
+        NODE_ROLE: optical
+        NODE_DOMAIN: optical_domain
+      exec:
+        - ip addr add 10.0.3.1/24 dev eth1
+        - ip route add 10.0.0.0/8 via 10.0.3.254
+
+    # Layer 2 - MPLS/Router Domain (4 nodes)
+    R1:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool
+      env:
+        NODE_ROLE: router
+        NODE_DOMAIN: mpls_domain
+      exec:
+        - ip addr add 10.0.1.254/24 dev eth1
+        - ip addr add 10.0.11.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+        - ip route add 10.0.2.0/24 via 10.0.11.254
+        - ip route add 10.0.3.0/24 via 10.0.11.254
+    
+    R2:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool
+      env:
+        NODE_ROLE: router
+        NODE_DOMAIN: mpls_domain
+      exec:
+        - ip addr add 10.0.2.254/24 dev eth1
+        - ip addr add 10.0.12.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+        - ip route add 10.0.1.0/24 via 10.0.12.254
+        - ip route add 10.0.3.0/24 via 10.0.12.254
+    
+    R3:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool
+      env:
+        NODE_ROLE: router
+        NODE_DOMAIN: mpls_domain
+      exec:
+        - ip addr add 10.0.3.254/24 dev eth1
+        - ip addr add 10.0.13.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+        - ip route add 10.0.1.0/24 via 10.0.13.254
+        - ip route add 10.0.2.0/24 via 10.0.13.254
+    
+    R4:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool
+      env:
+        NODE_ROLE: router
+        NODE_DOMAIN: mpls_domain
+      exec:
+        - ip addr add 10.0.14.1/24 dev eth1
+        - sysctl -w net.ipv4.ip_forward=1
+        - ip route add 10.0.0.0/8 via 10.0.14.254
+
+    # Layer 3 - Datacenter/Switch Domain (4 nodes)
+    SW1:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool
+      env:
+        NODE_ROLE: switch
+        NODE_DOMAIN: datacenter_domain
+      exec:
+        - ip addr add 10.0.11.254/24 dev eth1
+        - ip addr add 10.0.21.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+    
+    SW2:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool
+      env:
+        NODE_ROLE: switch
+        NODE_DOMAIN: datacenter_domain
+      exec:
+        - ip addr add 10.0.12.254/24 dev eth1
+        - ip addr add 10.0.22.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+    
+    SW3:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool
+      env:
+        NODE_ROLE: switch
+        NODE_DOMAIN: datacenter_domain
+      exec:
+        - ip addr add 10.0.13.254/24 dev eth1
+        - ip addr add 10.0.23.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+    
+    SW4:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool
+      env:
+        NODE_ROLE: switch
+        NODE_DOMAIN: datacenter_domain
+      exec:
+        - ip addr add 10.0.14.254/24 dev eth1
+        - ip addr add 10.0.24.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    # Layer 4 - Application Domain (4 nodes)
+    APP1:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool
+      env:
+        NODE_ROLE: application
+        NODE_DOMAIN: application_domain
+      exec:
+        - ip addr add 10.0.21.2/24 dev eth1
+        - ip route add 10.0.0.0/8 via 10.0.21.1
+    
+    APP2:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool
+      env:
+        NODE_ROLE: application
+        NODE_DOMAIN: application_domain
+      exec:
+        - ip addr add 10.0.22.2/24 dev eth1
+        - ip route add 10.0.0.0/8 via 10.0.22.1
+    
+    APP3:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool
+      env:
+        NODE_ROLE: application
+        NODE_DOMAIN: application_domain
+      exec:
+        - ip addr add 10.0.23.2/24 dev eth1
+        - ip route add 10.0.0.0/8 via 10.0.23.1
+    
+    APP4:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool
+      env:
+        NODE_ROLE: application
+        NODE_DOMAIN: application_domain
+      exec:
+        - ip addr add 10.0.24.2/24 dev eth1
+        - ip route add 10.0.0.0/8 via 10.0.24.1
+
+  links:
+    # Optical → Router connections
+    - endpoints: ["O1:eth1", "R1:eth1"]
+    - endpoints: ["O2:eth1", "R2:eth1"]
+    - endpoints: ["O3:eth1", "R3:eth1"]
+    
+    # Router → Switch connections
+    - endpoints: ["R1:eth2", "SW1:eth1"]
+    - endpoints: ["R2:eth2", "SW2:eth1"]
+    - endpoints: ["R3:eth2", "SW3:eth1"]
+    - endpoints: ["R4:eth1", "SW4:eth1"]
+    
+    # Switch → Application connections
+    - endpoints: ["SW1:eth2", "APP1:eth1"]
+    - endpoints: ["SW2:eth2", "APP2:eth1"]
+    - endpoints: ["SW3:eth2", "APP3:eth1"]
+    - endpoints: ["SW4:eth2", "APP4:eth1"]

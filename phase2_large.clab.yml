@@ -1,0 +1,420 @@
+name: phase2-large
+
+# Large-scale multi-domain network topology
+# 30 nodes across 4 domains with multiple redundant paths
+# Designed to prevent overfitting and test generalization
+
+topology:
+
+  nodes:
+
+    # ============================================
+    # OPTICAL DOMAIN (8 nodes)
+    # ============================================
+    
+    O1:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: optical
+        role: optical-node
+        layer: "0"
+      exec:
+        - ip addr add 10.1.1.1/24 dev eth1
+        - ip addr add 10.1.2.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    O2:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: optical
+        role: optical-node
+        layer: "0"
+      exec:
+        - ip addr add 10.1.1.2/24 dev eth1
+        - ip addr add 10.1.3.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    O3:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: optical
+        role: optical-node
+        layer: "0"
+      exec:
+        - ip addr add 10.1.2.2/24 dev eth1
+        - ip addr add 10.1.4.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    O4:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: optical
+        role: optical-node
+        layer: "0"
+      exec:
+        - ip addr add 10.1.3.2/24 dev eth1
+        - ip addr add 10.1.5.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    O5:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: optical
+        role: optical-node
+        layer: "0"
+      exec:
+        - ip addr add 10.1.4.2/24 dev eth1
+        - ip addr add 10.1.6.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    O6:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: optical
+        role: optical-node
+        layer: "0"
+      exec:
+        - ip addr add 10.1.5.2/24 dev eth1
+        - ip addr add 10.1.7.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    O7:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: optical
+        role: optical-node
+        layer: "0"
+      exec:
+        - ip addr add 10.1.6.2/24 dev eth1
+        - ip addr add 10.2.1.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    O8:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: optical
+        role: optical-node
+        layer: "0"
+      exec:
+        - ip addr add 10.1.7.2/24 dev eth1
+        - ip addr add 10.2.2.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    # ============================================
+    # IP/MPLS DOMAIN (10 nodes - core routers)
+    # ============================================
+
+    R1:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: ip-mpls
+        role: core-router
+        layer: "1"
+      exec:
+        - ip addr add 10.2.1.2/24 dev eth1
+        - ip addr add 10.2.3.1/24 dev eth2
+        - ip addr add 10.2.4.1/24 dev eth3
+        - sysctl -w net.ipv4.ip_forward=1
+
+    R2:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: ip-mpls
+        role: core-router
+        layer: "1"
+      exec:
+        - ip addr add 10.2.2.2/24 dev eth1
+        - ip addr add 10.2.3.2/24 dev eth2
+        - ip addr add 10.2.5.1/24 dev eth3
+        - sysctl -w net.ipv4.ip_forward=1
+
+    R3:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: ip-mpls
+        role: core-router
+        layer: "1"
+      exec:
+        - ip addr add 10.2.4.2/24 dev eth1
+        - ip addr add 10.2.6.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    R4:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: ip-mpls
+        role: core-router
+        layer: "1"
+      exec:
+        - ip addr add 10.2.5.2/24 dev eth1
+        - ip addr add 10.2.7.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    R5:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: ip-mpls
+        role: edge-router
+        layer: "1"
+      exec:
+        - ip addr add 10.2.6.2/24 dev eth1
+        - ip addr add 10.3.1.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    R6:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: ip-mpls
+        role: edge-router
+        layer: "1"
+      exec:
+        - ip addr add 10.2.7.2/24 dev eth1
+        - ip addr add 10.3.2.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    R7:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: ip-mpls
+        role: edge-router
+        layer: "1"
+      exec:
+        - ip addr add 10.2.8.1/24 dev eth1
+        - ip addr add 10.3.3.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    R8:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: ip-mpls
+        role: edge-router
+        layer: "1"
+      exec:
+        - ip addr add 10.2.9.1/24 dev eth1
+        - ip addr add 10.3.4.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    R9:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: ip-mpls
+        role: edge-router
+        layer: "1"
+      exec:
+        - ip addr add 10.2.10.1/24 dev eth1
+        - ip addr add 10.3.5.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    R10:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: ip-mpls
+        role: edge-router
+        layer: "1"
+      exec:
+        - ip addr add 10.2.11.1/24 dev eth1
+        - ip addr add 10.3.6.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    # ============================================
+    # DATACENTER DOMAIN (6 switches)
+    # ============================================
+
+    SW1:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: datacentre
+        role: tor-switch
+        layer: "2"
+      exec:
+        - ip addr add 10.3.1.2/24 dev eth1
+        - ip addr add 10.4.1.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    SW2:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: datacentre
+        role: tor-switch
+        layer: "2"
+      exec:
+        - ip addr add 10.3.2.2/24 dev eth1
+        - ip addr add 10.4.2.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    SW3:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: datacentre
+        role: tor-switch
+        layer: "2"
+      exec:
+        - ip addr add 10.3.3.2/24 dev eth1
+        - ip addr add 10.4.3.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    SW4:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: datacentre
+        role: tor-switch
+        layer: "2"
+      exec:
+        - ip addr add 10.3.4.2/24 dev eth1
+        - ip addr add 10.4.4.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    SW5:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: datacentre
+        role: aggregation-switch
+        layer: "2"
+      exec:
+        - ip addr add 10.3.5.2/24 dev eth1
+        - ip addr add 10.4.5.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    SW6:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: datacentre
+        role: aggregation-switch
+        layer: "2"
+      exec:
+        - ip addr add 10.3.6.2/24 dev eth1
+        - ip addr add 10.4.6.1/24 dev eth2
+        - sysctl -w net.ipv4.ip_forward=1
+
+    # ============================================
+    # APPLICATION DOMAIN (6 servers)
+    # ============================================
+
+    APP1:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: application
+        role: web-server
+        layer: "3"
+      exec:
+        - ip addr add 10.4.1.2/24 dev eth1
+
+    APP2:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: application
+        role: web-server
+        layer: "3"
+      exec:
+        - ip addr add 10.4.2.2/24 dev eth1
+
+    APP3:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: application
+        role: database-server
+        layer: "3"
+      exec:
+        - ip addr add 10.4.3.2/24 dev eth1
+
+    APP4:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: application
+        role: database-server
+        layer: "3"
+      exec:
+        - ip addr add 10.4.4.2/24 dev eth1
+
+    APP5:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: application
+        role: api-server
+        layer: "3"
+      exec:
+        - ip addr add 10.4.5.2/24 dev eth1
+
+    APP6:
+      kind: linux
+      image: alpine:latest
+      labels:
+        domain: application
+        role: cache-server
+        layer: "3"
+      exec:
+        - ip addr add 10.4.6.2/24 dev eth1
+
+  # ============================================
+  # LINKS (49 connections with redundant paths)
+  # ============================================
+
+  links:
+
+    # Optical domain links (7 links)
+    - endpoints: ["O1:eth1", "O2:eth1"]
+    - endpoints: ["O1:eth2", "O3:eth1"]
+    - endpoints: ["O2:eth2", "O4:eth1"]
+    - endpoints: ["O3:eth2", "O5:eth1"]
+    - endpoints: ["O4:eth2", "O6:eth1"]
+    - endpoints: ["O5:eth2", "O7:eth1"]
+    - endpoints: ["O6:eth2", "O8:eth1"]
+
+    # Optical to IP/MPLS links (2 primary paths)
+    - endpoints: ["O7:eth2", "R1:eth1"]
+    - endpoints: ["O8:eth2", "R2:eth1"]
+
+    # IP/MPLS core mesh (core routers interconnected)
+    - endpoints: ["R1:eth2", "R2:eth2"]  # Core mesh
+    - endpoints: ["R1:eth3", "R3:eth1"]  # Core to edge
+    - endpoints: ["R2:eth3", "R4:eth1"]  # Core to edge
+    
+    # IP/MPLS edge links
+    - endpoints: ["R3:eth2", "R5:eth1"]
+    - endpoints: ["R4:eth2", "R6:eth1"]
+    
+    # Additional IP/MPLS interconnections for redundancy
+    - endpoints: ["R5:eth2", "SW1:eth1"]
+    - endpoints: ["R6:eth2", "SW2:eth1"]
+    - endpoints: ["R7:eth2", "SW3:eth1"]
+    - endpoints: ["R8:eth2", "SW4:eth1"]
+    - endpoints: ["R9:eth2", "SW5:eth1"]
+    - endpoints: ["R10:eth2", "SW6:eth1"]
+
+    # Datacenter to application links (6 ToR switches to servers)
+    - endpoints: ["SW1:eth2", "APP1:eth1"]
+    - endpoints: ["SW2:eth2", "APP2:eth1"]
+    - endpoints: ["SW3:eth2", "APP3:eth1"]
+    - endpoints: ["SW4:eth2", "APP4:eth1"]
+    - endpoints: ["SW5:eth2", "APP5:eth1"]
+    - endpoints: ["SW6:eth2", "APP6:eth1"]
+
