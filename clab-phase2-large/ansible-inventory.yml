@@ -1,0 +1,69 @@
+all:
+  vars:
+    # The generated inventory is assumed to be used from the clab host.
+    # Hence no http proxy should be used. Therefore we make sure the http
+    # module does not attempt using any global http proxy.
+    ansible_httpapi_use_proxy: false
+  children:
+    linux:
+      hosts:
+        clab-phase2-large-APP1:
+          ansible_host: 172.20.20.19
+        clab-phase2-large-APP2:
+          ansible_host: 172.20.20.21
+        clab-phase2-large-APP3:
+          ansible_host: 172.20.20.30
+        clab-phase2-large-APP4:
+          ansible_host: 172.20.20.14
+        clab-phase2-large-APP5:
+          ansible_host: 172.20.20.6
+        clab-phase2-large-APP6:
+          ansible_host: 172.20.20.16
+        clab-phase2-large-O1:
+          ansible_host: 172.20.20.8
+        clab-phase2-large-O2:
+          ansible_host: 172.20.20.3
+        clab-phase2-large-O3:
+          ansible_host: 172.20.20.5
+        clab-phase2-large-O4:
+          ansible_host: 172.20.20.13
+        clab-phase2-large-O5:
+          ansible_host: 172.20.20.12
+        clab-phase2-large-O6:
+          ansible_host: 172.20.20.31
+        clab-phase2-large-O7:
+          ansible_host: 172.20.20.18
+        clab-phase2-large-O8:
+          ansible_host: 172.20.20.28
+        clab-phase2-large-R1:
+          ansible_host: 172.20.20.32
+        clab-phase2-large-R10:
+          ansible_host: 172.20.20.15
+        clab-phase2-large-R2:
+          ansible_host: 172.20.20.11
+        clab-phase2-large-R3:
+          ansible_host: 172.20.20.25
+        clab-phase2-large-R4:
+          ansible_host: 172.20.20.26
+        clab-phase2-large-R5:
+          ansible_host: 172.20.20.17
+        clab-phase2-large-R6:
+          ansible_host: 172.20.20.10
+        clab-phase2-large-R7:
+          ansible_host: 172.20.20.2
+        clab-phase2-large-R8:
+          ansible_host: 172.20.20.33
+        clab-phase2-large-R9:
+          ansible_host: 172.20.20.29
+        clab-phase2-large-SW1:
+          ansible_host: 172.20.20.24
+        clab-phase2-large-SW2:
+          ansible_host: 172.20.20.22
+        clab-phase2-large-SW3:
+          ansible_host: 172.20.20.20
+        clab-phase2-large-SW4:
+          ansible_host: 172.20.20.9
+        clab-phase2-large-SW5:
+          ansible_host: 172.20.20.27
+        clab-phase2-large-SW6:
+          ansible_host: 172.20.20.23

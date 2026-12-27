@@ -1,0 +1,95 @@
+nohup: ignoring input
+════════════════════════════════════════════════════════════
+ 🚀 FAST 15-NODE EXPERIMENTS (20 experiments)
+════════════════════════════════════════════════════════════
+
+OPTIMIZATIONS:
+  • Parallel Docker collection (15 threads)
+  • Reduced collection phases (10-30-10 instead of 30-90-30)
+  • Skipped CPU/memory checks
+  • Reduced timeouts
+
+Expected: ~5-7 min/experiment = ~2 hours total
+
+Stopping old experiments...
+Found 20 experiments
+
+[1/20] baseline (elapsed: 0m)
+  ✓ Success - 
+
+[2/20] latency_100_APP4 (elapsed: 0m)
+  ✓ Success - 750 samples
+
+[3/20] latency_100_R2 (elapsed: 1m)
+  ✓ Success - 750 samples
+
+[4/20] latency_100_SW3 (elapsed: 3m)
+  ✓ Success - 750 samples
+
+[5/20] latency_150_R4 (elapsed: 5m)
+  ✓ Success - 750 samples
+
+[6/20] latency_30_O1 (elapsed: 7m)
+  ✓ Success - 750 samples
+
+[7/20] latency_50_O2 (elapsed: 9m)
+  ✓ Success - 750 samples
+
+[8/20] latency_50_SW1 (elapsed: 11m)
+  ✓ Success - 750 samples
+
+[9/20] latency_75_APP2 (elapsed: 13m)
+  ✓ Success - 750 samples
+
+[10/20] latency_75_O3 (elapsed: 15m)
+  ✓ Success - 750 samples
+
+[11/20] loss_10_O1 (elapsed: 17m)
+  ✓ Success - 750 samples
+
+[12/20] loss_15_APP1 (elapsed: 19m)
+  ✓ Success - 750 samples
+
+[13/20] loss_15_O2 (elapsed: 21m)
+  ✓ Success - 750 samples
+
+[14/20] loss_20_APP3 (elapsed: 23m)
+  ✓ Success - 750 samples
+
+[15/20] loss_20_O3 (elapsed: 25m)
+  ✓ Success - 750 samples
+
+[16/20] loss_20_SW1 (elapsed: 27m)
+  ✓ Success - 750 samples
+
+[17/20] loss_25_R1 (elapsed: 29m)
+  ✓ Success - 750 samples
+
+[18/20] loss_25_SW2 (elapsed: 31m)
+  ✓ Success - 750 samples
+
+[19/20] loss_30_R2 (elapsed: 33m)
+  ✓ Success - 750 samples
+
+[20/20] loss_35_R3 (elapsed: 35m)
+  ✓ Success - 750 samples
+
+════════════════════════════════════════════════════════════
+ ✅ EXPERIMENTS COMPLETE!
+════════════════════════════════════════════════════════════
+
+Total: 20 experiments
+Success: 20
+Failed: 0
+Time: 37 minutes
+
+Data files: telemetry/data/
+20
+
+Total samples:
+  16520 total
+
+Next steps:
+  1. python3 train_15node_model.py
+  2. python3 generate_publication_results.py
+

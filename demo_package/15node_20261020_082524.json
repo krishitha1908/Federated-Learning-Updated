@@ -1,0 +1,991 @@
+{
+  "timestamp": "2026-10-20T08:23:45.431053",
+  "network_size": 15,
+  "total_samples": 16500,
+  "total_experiments": 20,
+  "node_order": [
+    "O1",
+    "O2",
+    "O3",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "SW1",
+    "SW2",
+    "SW3",
+    "SW4",
+    "APP1",
+    "APP2",
+    "APP3",
+    "APP4"
+  ],
+  "num_snapshots": 127,
+  "num_temporal_windows": 123,
+  "feature_dim": 0,
+  "num_edges": 0,
+  "static_gnn": {
+    "gcn": {
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 15,
+        "predictions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "probabilities": [
+          1.850499131705874e-08,
+          6.809878438929218e-09,
+          4.434402711694929e-08,
+          4.920758245319234e-10,
+          9.647773424603656e-08,
+          3.539374304750709e-08,
+          7.6061578511144035e-06,
+          2.0782842460875806e-11,
+          1.8658602130017243e-07,
+          1.2980263818462845e-05,
+          0.0019518946064636111,
+          4.1047536897265147e-11,
+          1.7471386115630594e-08,
+          0.00033815347705967724,
+          0.0019518554909154773
+        ]
+      },
+      "final_loss": 0.0004,
+      "epochs_trained": 143,
+      "fault_rate_per_node": [
+        0.023622047156095505,
+        0.031496062874794006,
+        0.04724409431219101,
+        0.023622047156095505,
+        0.04724409431219101,
+        0.023622047156095505,
+        0.023622047156095505,
+        0.04724409431219101,
+        0.023622047156095505,
+        0.023622047156095505,
+        0.0,
+        0.015748031437397003,
+        0.023622047156095505,
+        0.023622047156095505,
+        0.0
+      ]
+    },
+    "graphsage": {
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 15,
+        "predictions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "probabilities": [
+          2.132521181863467e-08,
+          2.290672859728282e-12,
+          2.932136825006815e-11,
+          6.384035146226111e-14,
+          1.3094293173625954e-13,
+          4.91684332137865e-11,
+          5.50363682579047e-13,
+          3.3049776381429606e-17,
+          7.399857082646122e-08,
+          1.3326419134873646e-10,
+          0.0025707532186061144,
+          4.01721786498705e-17,
+          2.1988730281030655e-11,
+          1.2249293831700925e-05,
+          0.0025704926811158657
+        ]
+      },
+      "final_loss": 0.0003,
+      "epochs_trained": 106,
+      "fault_rate_per_node": [
+        0.023622047156095505,
+        0.031496062874794006,
+        0.04724409431219101,
+        0.023622047156095505,
+        0.04724409431219101,
+        0.023622047156095505,
+        0.023622047156095505,
+        0.04724409431219101,
+        0.023622047156095505,
+        0.023622047156095505,
+        0.0,
+        0.015748031437397003,
+        0.023622047156095505,
+        0.023622047156095505,
+        0.0
+      ]
+    }
+  },
+  "temporal_gnn": {
+    "metrics": {
+      "accuracy": 0.9827,
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75,
+      "tp": 48,
+      "fp": 32,
+      "fn": 0,
+      "tn": 1765,
+      "n_windows": 123
+    },
+    "final_loss": 0.1518,
+    "epochs_trained": 150,
+    "parameters": 7841
+  },
+  "rca": {
+    "anomalies_detected": 13,
+    "propagation_order": [
+      "R2",
+      "SW3",
+      "R4",
+      "O1",
+      "O2",
+      "SW1",
+      "APP2",
+      "O3",
+      "APP1",
+      "APP3",
+      "R1",
+      "SW2",
+      "R3"
+    ],
+    "rca": {
+      "predicted_root_cause": "O2",
+      "confidence": 1.0,
+      "first_anomaly_node": "R2",
+      "propagation_order": [
+        "R2",
+        "SW3",
+        "R4",
+        "O1",
+        "O2",
+        "SW1",
+        "APP2",
+        "O3",
+        "APP1",
+        "APP3",
+        "R1",
+        "SW2",
+        "R3"
+      ],
+      "evidence": [
+        "First anomaly at node 'R2' (metric=avg_latency_ms, z=100.00)",
+        "Anomaly propagated to 12 downstream node(s)",
+        "Propagation sequence: R2 \u2192 SW3 \u2192 R4 \u2192 O1 \u2192 O2 \u2192 SW1 \u2192 APP2 \u2192 O3 \u2192 APP1 \u2192 APP3 \u2192 R1 \u2192 SW2 \u2192 R3",
+        "Topology upstream candidates for 'R2': ['O2', 'R1']",
+        "Predicted root cause: 'O2' (confidence=1.00)",
+        "Topology path: O2 \u2192 R2 \u2192 R3"
+      ],
+      "propagation_path": [
+        "O2",
+        "R2",
+        "R3"
+      ],
+      "confidence_factors": {
+        "propagation_length": 12.0,
+        "z_score_first": 100.0,
+        "upstream_match": 1.0,
+        "topology_connected": 1.0
+      },
+      "propagation_links": [
+        {
+          "source": "R2",
+          "target": "SW3",
+          "delay_seconds": 117.815171,
+          "correlation": 0.0,
+          "confidence": 0.591
+        },
+        {
+          "source": "SW3",
+          "target": "R4",
+          "delay_seconds": 117.84296,
+          "correlation": 0.0,
+          "confidence": 0.591
+        },
+        {
+          "source": "R4",
+          "target": "O1",
+          "delay_seconds": 117.81051,
+          "correlation": 0.0,
+          "confidence": 0.591
+        },
+        {
+          "source": "O1",
+          "target": "O2",
+          "delay_seconds": 118.271335,
+          "correlation": 0.0,
+          "confidence": 0.59
+        },
+        {
+          "source": "O2",
+          "target": "SW1",
+          "delay_seconds": 119.273157,
+          "correlation": 0.0,
+          "confidence": 0.59
+        },
+        {
+          "source": "SW1",
+          "target": "APP2",
+          "delay_seconds": 122.80732,
+          "correlation": 0.0,
+          "confidence": 0.589
+        },
+        {
+          "source": "APP2",
+          "target": "O3",
+          "delay_seconds": 124.31543,
+          "correlation": 0.0,
+          "confidence": 0.589
+        },
+        {
+          "source": "O3",
+          "target": "APP1",
+          "delay_seconds": 236.009259,
+          "correlation": 0.0,
+          "confidence": 0.573
+        },
+        {
+          "source": "APP1",
+          "target": "APP3",
+          "delay_seconds": 235.868299,
+          "correlation": 0.0,
+          "confidence": 0.573
+        },
+        {
+          "source": "APP3",
+          "target": "R1",
+          "delay_seconds": 356.653758,
+          "correlation": 0.0,
+          "confidence": 0.566
+        },
+        {
+          "source": "R1",
+          "target": "SW2",
+          "delay_seconds": 117.806703,
+          "correlation": 0.0,
+          "confidence": 0.591
+        },
+        {
+          "source": "SW2",
+          "target": "R3",
+          "delay_seconds": 238.659212,
+          "correlation": 0.0,
+          "confidence": 0.572
+        }
+      ],
+      "anomaly_timestamps": {
+        "R2": "2026-10-20 07:34:21.303157+00:00",
+        "SW3": "2026-10-20 07:36:19.118328+00:00",
+        "R4": "2026-10-20 07:38:16.961288+00:00",
+        "O1": "2026-10-20 07:40:14.771798+00:00",
+        "O2": "2026-10-20 07:42:13.043133+00:00",
+        "SW1": "2026-10-20 07:44:12.316290+00:00",
+        "APP2": "2026-10-20 07:46:15.123610+00:00",
+        "O3": "2026-10-20 07:48:19.439040+00:00",
+        "APP1": "2026-10-20 07:52:15.448299+00:00",
+        "APP3": "2026-10-20 07:56:11.316598+00:00",
+        "R1": "2026-10-20 08:02:07.970356+00:00",
+        "SW2": "2026-10-20 08:04:05.777059+00:00",
+        "R3": "2026-10-20 08:08:04.436271+00:00"
+      }
+    },
+    "pairwise_correlations": [
+      {
+        "node1": "APP1",
+        "node2": "APP2",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP1",
+        "node2": "APP3",
+        "max_correlation": -0.02816901408450693,
+        "best_lag": -5
+      },
+      {
+        "node1": "APP1",
+        "node2": "APP4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP1",
+        "node2": "O1",
+        "max_correlation": -0.02816901408450687,
+        "best_lag": 5
+      },
+      {
+        "node1": "APP1",
+        "node2": "O2",
+        "max_correlation": -0.02816901408450692,
+        "best_lag": -5
+      },
+      {
+        "node1": "APP1",
+        "node2": "O3",
+        "max_correlation": -0.028169014084506803,
+        "best_lag": -5
+      },
+      {
+        "node1": "APP1",
+        "node2": "R1",
+        "max_correlation": -0.02816901408450707,
+        "best_lag": -5
+      },
+      {
+        "node1": "APP1",
+        "node2": "R2",
+        "max_correlation": -0.02816901408450683,
+        "best_lag": -5
+      },
+      {
+        "node1": "APP1",
+        "node2": "R3",
+        "max_correlation": -0.02816901408450701,
+        "best_lag": 5
+      },
+      {
+        "node1": "APP1",
+        "node2": "R4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP1",
+        "node2": "SW1",
+        "max_correlation": -0.028169014084506876,
+        "best_lag": -5
+      },
+      {
+        "node1": "APP1",
+        "node2": "SW2",
+        "max_correlation": -0.028169014084507067,
+        "best_lag": -5
+      },
+      {
+        "node1": "APP1",
+        "node2": "SW3",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP1",
+        "node2": "SW4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP2",
+        "node2": "APP3",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP2",
+        "node2": "APP4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP2",
+        "node2": "O1",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP2",
+        "node2": "O2",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP2",
+        "node2": "O3",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP2",
+        "node2": "R1",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP2",
+        "node2": "R2",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP2",
+        "node2": "R3",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP2",
+        "node2": "R4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP2",
+        "node2": "SW1",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP2",
+        "node2": "SW2",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP2",
+        "node2": "SW3",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP2",
+        "node2": "SW4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP3",
+        "node2": "APP4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP3",
+        "node2": "O1",
+        "max_correlation": -0.028169014084507008,
+        "best_lag": -5
+      },
+      {
+        "node1": "APP3",
+        "node2": "O2",
+        "max_correlation": -0.028169014084507,
+        "best_lag": 5
+      },
+      {
+        "node1": "APP3",
+        "node2": "O3",
+        "max_correlation": -0.028169014084506894,
+        "best_lag": 5
+      },
+      {
+        "node1": "APP3",
+        "node2": "R1",
+        "max_correlation": -0.02816901408450696,
+        "best_lag": 5
+      },
+      {
+        "node1": "APP3",
+        "node2": "R2",
+        "max_correlation": -0.028169014084506973,
+        "best_lag": 5
+      },
+      {
+        "node1": "APP3",
+        "node2": "R3",
+        "max_correlation": -0.02816901408450723,
+        "best_lag": -5
+      },
+      {
+        "node1": "APP3",
+        "node2": "R4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP3",
+        "node2": "SW1",
+        "max_correlation": -0.028169014084507026,
+        "best_lag": 5
+      },
+      {
+        "node1": "APP3",
+        "node2": "SW2",
+        "max_correlation": -0.02816901408450702,
+        "best_lag": 5
+      },
+      {
+        "node1": "APP3",
+        "node2": "SW3",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP3",
+        "node2": "SW4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP4",
+        "node2": "O1",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP4",
+        "node2": "O2",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP4",
+        "node2": "O3",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP4",
+        "node2": "R1",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP4",
+        "node2": "R2",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP4",
+        "node2": "R3",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP4",
+        "node2": "R4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP4",
+        "node2": "SW1",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP4",
+        "node2": "SW2",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP4",
+        "node2": "SW3",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "APP4",
+        "node2": "SW4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "O1",
+        "node2": "O2",
+        "max_correlation": -0.028169014084506866,
+        "best_lag": -5
+      },
+      {
+        "node1": "O1",
+        "node2": "O3",
+        "max_correlation": -0.028169014084506727,
+        "best_lag": -5
+      },
+      {
+        "node1": "O1",
+        "node2": "R1",
+        "max_correlation": -0.028169014084506783,
+        "best_lag": -5
+      },
+      {
+        "node1": "O1",
+        "node2": "R2",
+        "max_correlation": -0.028169014084506793,
+        "best_lag": -5
+      },
+      {
+        "node1": "O1",
+        "node2": "R3",
+        "max_correlation": -0.02816901408450721,
+        "best_lag": 5
+      },
+      {
+        "node1": "O1",
+        "node2": "R4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "O1",
+        "node2": "SW1",
+        "max_correlation": -0.028169014084506797,
+        "best_lag": -5
+      },
+      {
+        "node1": "O1",
+        "node2": "SW2",
+        "max_correlation": -0.028169014084506776,
+        "best_lag": -5
+      },
+      {
+        "node1": "O1",
+        "node2": "SW3",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "O1",
+        "node2": "SW4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "O2",
+        "node2": "O3",
+        "max_correlation": -0.02816901408450689,
+        "best_lag": -5
+      },
+      {
+        "node1": "O2",
+        "node2": "R1",
+        "max_correlation": -0.028169014084507026,
+        "best_lag": -5
+      },
+      {
+        "node1": "O2",
+        "node2": "R2",
+        "max_correlation": -0.02816901408450691,
+        "best_lag": -5
+      },
+      {
+        "node1": "O2",
+        "node2": "R3",
+        "max_correlation": -0.0281690140845071,
+        "best_lag": 5
+      },
+      {
+        "node1": "O2",
+        "node2": "R4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "O2",
+        "node2": "SW1",
+        "max_correlation": -0.028169014084506963,
+        "best_lag": -5
+      },
+      {
+        "node1": "O2",
+        "node2": "SW2",
+        "max_correlation": -0.02816901408450703,
+        "best_lag": 5
+      },
+      {
+        "node1": "O2",
+        "node2": "SW3",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "O2",
+        "node2": "SW4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "O3",
+        "node2": "R1",
+        "max_correlation": -0.02816901408450689,
+        "best_lag": -5
+      },
+      {
+        "node1": "O3",
+        "node2": "R2",
+        "max_correlation": -0.028169014084506876,
+        "best_lag": -5
+      },
+      {
+        "node1": "O3",
+        "node2": "R3",
+        "max_correlation": -0.02816901408450702,
+        "best_lag": -5
+      },
+      {
+        "node1": "O3",
+        "node2": "R4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "O3",
+        "node2": "SW1",
+        "max_correlation": -0.028169014084506918,
+        "best_lag": -5
+      },
+      {
+        "node1": "O3",
+        "node2": "SW2",
+        "max_correlation": -0.02816901408450679,
+        "best_lag": -5
+      },
+      {
+        "node1": "O3",
+        "node2": "SW3",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "O3",
+        "node2": "SW4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "R1",
+        "node2": "R2",
+        "max_correlation": -0.028169014084506894,
+        "best_lag": 5
+      },
+      {
+        "node1": "R1",
+        "node2": "R3",
+        "max_correlation": -0.028169014084507085,
+        "best_lag": 5
+      },
+      {
+        "node1": "R1",
+        "node2": "R4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "R1",
+        "node2": "SW1",
+        "max_correlation": -0.028169014084506963,
+        "best_lag": 5
+      },
+      {
+        "node1": "R1",
+        "node2": "SW2",
+        "max_correlation": -0.028169014084507133,
+        "best_lag": 5
+      },
+      {
+        "node1": "R1",
+        "node2": "SW3",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "R1",
+        "node2": "SW4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "R2",
+        "node2": "R3",
+        "max_correlation": -0.028169014084507102,
+        "best_lag": 5
+      },
+      {
+        "node1": "R2",
+        "node2": "R4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "R2",
+        "node2": "SW1",
+        "max_correlation": -0.028169014084506946,
+        "best_lag": -5
+      },
+      {
+        "node1": "R2",
+        "node2": "SW2",
+        "max_correlation": -0.028169014084506956,
+        "best_lag": -5
+      },
+      {
+        "node1": "R2",
+        "node2": "SW3",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "R2",
+        "node2": "SW4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "R3",
+        "node2": "R4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "R3",
+        "node2": "SW1",
+        "max_correlation": -0.028169014084507088,
+        "best_lag": 5
+      },
+      {
+        "node1": "R3",
+        "node2": "SW2",
+        "max_correlation": -0.02816901408450709,
+        "best_lag": -5
+      },
+      {
+        "node1": "R3",
+        "node2": "SW3",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "R3",
+        "node2": "SW4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "R4",
+        "node2": "SW1",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "R4",
+        "node2": "SW2",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "R4",
+        "node2": "SW3",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "R4",
+        "node2": "SW4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "SW1",
+        "node2": "SW2",
+        "max_correlation": -0.028169014084506862,
+        "best_lag": -5
+      },
+      {
+        "node1": "SW1",
+        "node2": "SW3",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "SW1",
+        "node2": "SW4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "SW2",
+        "node2": "SW3",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "SW2",
+        "node2": "SW4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      },
+      {
+        "node1": "SW3",
+        "node2": "SW4",
+        "max_correlation": 0.0,
+        "best_lag": 0
+      }
+    ],
+    "propagation_edges": [
+      [
+        "R2",
+        "SW2"
+      ],
+      [
+        "R2",
+        "R3"
+      ],
+      [
+        "SW3",
+        "APP3"
+      ],
+      [
+        "O1",
+        "R1"
+      ],
+      [
+        "SW1",
+        "APP1"
+      ],
+      [
+        "O3",
+        "R3"
+      ]
+    ]
+  }
+}

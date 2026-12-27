@@ -1,0 +1,1282 @@
+{
+  "name": "phase3-15nodes",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "clab",
+        "bridge": "br-50ea9bf8ddcf",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "ipv6-subnet": "3fff:172:20:20::/64",
+        "ipv6-gw": "3fff:172:20:20::1",
+        "external-access": true
+      }
+    }
+  },
+  "ssh-pub-keys": [],
+  "nodes": {
+    "APP1": {
+      "index": "0",
+      "shortname": "APP1",
+      "longname": "clab-phase3-15nodes-APP1",
+      "fqdn": "APP1.phase3-15nodes.io",
+      "group": "",
+      "labdir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/APP1",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.3",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::3",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "36fd967",
+        "clab-mgmt-net-bridge": "br-50ea9bf8ddcf",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/APP1",
+        "clab-node-longname": "clab-phase3-15nodes-APP1",
+        "clab-node-name": "APP1",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/home/krishitha1908/network_fault_fl/phase3_15nodes_working.clab.yml",
+        "containerlab": "phase3-15nodes"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "APP2": {
+      "index": "1",
+      "shortname": "APP2",
+      "longname": "clab-phase3-15nodes-APP2",
+      "fqdn": "APP2.phase3-15nodes.io",
+      "group": "",
+      "labdir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/APP2",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.8",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::8",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "36fd967",
+        "clab-mgmt-net-bridge": "br-50ea9bf8ddcf",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/APP2",
+        "clab-node-longname": "clab-phase3-15nodes-APP2",
+        "clab-node-name": "APP2",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/home/krishitha1908/network_fault_fl/phase3_15nodes_working.clab.yml",
+        "containerlab": "phase3-15nodes"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "APP3": {
+      "index": "2",
+      "shortname": "APP3",
+      "longname": "clab-phase3-15nodes-APP3",
+      "fqdn": "APP3.phase3-15nodes.io",
+      "group": "",
+      "labdir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/APP3",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.12",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::c",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "36fd967",
+        "clab-mgmt-net-bridge": "br-50ea9bf8ddcf",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/APP3",
+        "clab-node-longname": "clab-phase3-15nodes-APP3",
+        "clab-node-name": "APP3",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/home/krishitha1908/network_fault_fl/phase3_15nodes_working.clab.yml",
+        "containerlab": "phase3-15nodes"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "APP4": {
+      "index": "3",
+      "shortname": "APP4",
+      "longname": "clab-phase3-15nodes-APP4",
+      "fqdn": "APP4.phase3-15nodes.io",
+      "group": "",
+      "labdir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/APP4",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.7",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::7",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "36fd967",
+        "clab-mgmt-net-bridge": "br-50ea9bf8ddcf",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/APP4",
+        "clab-node-longname": "clab-phase3-15nodes-APP4",
+        "clab-node-name": "APP4",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/home/krishitha1908/network_fault_fl/phase3_15nodes_working.clab.yml",
+        "containerlab": "phase3-15nodes"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "O1": {
+      "index": "4",
+      "shortname": "O1",
+      "longname": "clab-phase3-15nodes-O1",
+      "fqdn": "O1.phase3-15nodes.io",
+      "group": "",
+      "labdir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/O1",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.9",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::9",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "36fd967",
+        "clab-mgmt-net-bridge": "br-50ea9bf8ddcf",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/O1",
+        "clab-node-longname": "clab-phase3-15nodes-O1",
+        "clab-node-name": "O1",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/home/krishitha1908/network_fault_fl/phase3_15nodes_working.clab.yml",
+        "containerlab": "phase3-15nodes"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "O2": {
+      "index": "5",
+      "shortname": "O2",
+      "longname": "clab-phase3-15nodes-O2",
+      "fqdn": "O2.phase3-15nodes.io",
+      "group": "",
+      "labdir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/O2",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.10",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::a",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "36fd967",
+        "clab-mgmt-net-bridge": "br-50ea9bf8ddcf",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/O2",
+        "clab-node-longname": "clab-phase3-15nodes-O2",
+        "clab-node-name": "O2",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/home/krishitha1908/network_fault_fl/phase3_15nodes_working.clab.yml",
+        "containerlab": "phase3-15nodes"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "O3": {
+      "index": "6",
+      "shortname": "O3",
+      "longname": "clab-phase3-15nodes-O3",
+      "fqdn": "O3.phase3-15nodes.io",
+      "group": "",
+      "labdir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/O3",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.5",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::5",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "36fd967",
+        "clab-mgmt-net-bridge": "br-50ea9bf8ddcf",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/O3",
+        "clab-node-longname": "clab-phase3-15nodes-O3",
+        "clab-node-name": "O3",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/home/krishitha1908/network_fault_fl/phase3_15nodes_working.clab.yml",
+        "containerlab": "phase3-15nodes"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "R1": {
+      "index": "7",
+      "shortname": "R1",
+      "longname": "clab-phase3-15nodes-R1",
+      "fqdn": "R1.phase3-15nodes.io",
+      "group": "",
+      "labdir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/R1",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.15",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::f",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "36fd967",
+        "clab-mgmt-net-bridge": "br-50ea9bf8ddcf",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/R1",
+        "clab-node-longname": "clab-phase3-15nodes-R1",
+        "clab-node-name": "R1",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/home/krishitha1908/network_fault_fl/phase3_15nodes_working.clab.yml",
+        "containerlab": "phase3-15nodes"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "R2": {
+      "index": "8",
+      "shortname": "R2",
+      "longname": "clab-phase3-15nodes-R2",
+      "fqdn": "R2.phase3-15nodes.io",
+      "group": "",
+      "labdir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/R2",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.13",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::d",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "36fd967",
+        "clab-mgmt-net-bridge": "br-50ea9bf8ddcf",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/R2",
+        "clab-node-longname": "clab-phase3-15nodes-R2",
+        "clab-node-name": "R2",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/home/krishitha1908/network_fault_fl/phase3_15nodes_working.clab.yml",
+        "containerlab": "phase3-15nodes"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "R3": {
+      "index": "9",
+      "shortname": "R3",
+      "longname": "clab-phase3-15nodes-R3",
+      "fqdn": "R3.phase3-15nodes.io",
+      "group": "",
+      "labdir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/R3",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.14",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::e",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "36fd967",
+        "clab-mgmt-net-bridge": "br-50ea9bf8ddcf",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/R3",
+        "clab-node-longname": "clab-phase3-15nodes-R3",
+        "clab-node-name": "R3",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/home/krishitha1908/network_fault_fl/phase3_15nodes_working.clab.yml",
+        "containerlab": "phase3-15nodes"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "R4": {
+      "index": "10",
+      "shortname": "R4",
+      "longname": "clab-phase3-15nodes-R4",
+      "fqdn": "R4.phase3-15nodes.io",
+      "group": "",
+      "labdir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/R4",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.4",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::4",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "36fd967",
+        "clab-mgmt-net-bridge": "br-50ea9bf8ddcf",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/R4",
+        "clab-node-longname": "clab-phase3-15nodes-R4",
+        "clab-node-name": "R4",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/home/krishitha1908/network_fault_fl/phase3_15nodes_working.clab.yml",
+        "containerlab": "phase3-15nodes"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "SW1": {
+      "index": "11",
+      "shortname": "SW1",
+      "longname": "clab-phase3-15nodes-SW1",
+      "fqdn": "SW1.phase3-15nodes.io",
+      "group": "",
+      "labdir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/SW1",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.11",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::b",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "36fd967",
+        "clab-mgmt-net-bridge": "br-50ea9bf8ddcf",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/SW1",
+        "clab-node-longname": "clab-phase3-15nodes-SW1",
+        "clab-node-name": "SW1",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/home/krishitha1908/network_fault_fl/phase3_15nodes_working.clab.yml",
+        "containerlab": "phase3-15nodes"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "SW2": {
+      "index": "12",
+      "shortname": "SW2",
+      "longname": "clab-phase3-15nodes-SW2",
+      "fqdn": "SW2.phase3-15nodes.io",
+      "group": "",
+      "labdir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/SW2",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.16",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::10",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "36fd967",
+        "clab-mgmt-net-bridge": "br-50ea9bf8ddcf",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/SW2",
+        "clab-node-longname": "clab-phase3-15nodes-SW2",
+        "clab-node-name": "SW2",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/home/krishitha1908/network_fault_fl/phase3_15nodes_working.clab.yml",
+        "containerlab": "phase3-15nodes"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "SW3": {
+      "index": "13",
+      "shortname": "SW3",
+      "longname": "clab-phase3-15nodes-SW3",
+      "fqdn": "SW3.phase3-15nodes.io",
+      "group": "",
+      "labdir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/SW3",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.17",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::11",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "36fd967",
+        "clab-mgmt-net-bridge": "br-50ea9bf8ddcf",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/SW3",
+        "clab-node-longname": "clab-phase3-15nodes-SW3",
+        "clab-node-name": "SW3",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/home/krishitha1908/network_fault_fl/phase3_15nodes_working.clab.yml",
+        "containerlab": "phase3-15nodes"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "SW4": {
+      "index": "14",
+      "shortname": "SW4",
+      "longname": "clab-phase3-15nodes-SW4",
+      "fqdn": "SW4.phase3-15nodes.io",
+      "group": "",
+      "labdir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/SW4",
+      "kind": "linux",
+      "image": "ghcr.io/srl-labs/network-multitool",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.18",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::12",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "36fd967",
+        "clab-mgmt-net-bridge": "br-50ea9bf8ddcf",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/krishitha1908/network_fault_fl/clab-phase3-15nodes/SW4",
+        "clab-node-longname": "clab-phase3-15nodes-SW4",
+        "clab-node-name": "SW4",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/home/krishitha1908/network_fault_fl/phase3_15nodes_working.clab.yml",
+        "containerlab": "phase3-15nodes"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        }
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "clab-park-clab-phase3-15nodes-O1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:38:34:14",
+          "peer": "z"
+        },
+        "z": {
+          "node": "clab-park-clab-phase3-15nodes-R1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:b8:f8:82",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "clab-park-clab-phase3-15nodes-O2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:fa:76:03",
+          "peer": "z"
+        },
+        "z": {
+          "node": "clab-park-clab-phase3-15nodes-R2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:9e:29:39",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "clab-park-clab-phase3-15nodes-O3",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:1d:9d:72",
+          "peer": "z"
+        },
+        "z": {
+          "node": "clab-park-clab-phase3-15nodes-R3",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:bc:72:0e",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "clab-park-clab-phase3-15nodes-R1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:1d:9e:ad",
+          "peer": "z"
+        },
+        "z": {
+          "node": "clab-park-clab-phase3-15nodes-SW1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:50:57:b1",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "clab-park-clab-phase3-15nodes-R2",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:c6:bc:b5",
+          "peer": "z"
+        },
+        "z": {
+          "node": "clab-park-clab-phase3-15nodes-SW2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:96:3e:5f",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "clab-park-clab-phase3-15nodes-R3",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:ed:42:a4",
+          "peer": "z"
+        },
+        "z": {
+          "node": "clab-park-clab-phase3-15nodes-SW3",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:49:77:92",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "clab-park-clab-phase3-15nodes-R4",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:f1:73:c5",
+          "peer": "z"
+        },
+        "z": {
+          "node": "clab-park-clab-phase3-15nodes-SW4",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:46:0c:44",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "clab-park-clab-phase3-15nodes-SW1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:15:9f:72",
+          "peer": "z"
+        },
+        "z": {
+          "node": "clab-park-clab-phase3-15nodes-APP1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:e1:1e:b1",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "clab-park-clab-phase3-15nodes-SW2",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:59:dd:02",
+          "peer": "z"
+        },
+        "z": {
+          "node": "clab-park-clab-phase3-15nodes-APP2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:21:ea:25",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "clab-park-clab-phase3-15nodes-SW3",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:46:38:ba",
+          "peer": "z"
+        },
+        "z": {
+          "node": "clab-park-clab-phase3-15nodes-APP3",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:2b:6a:67",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "clab-park-clab-phase3-15nodes-SW4",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:65:75:40",
+          "peer": "z"
+        },
+        "z": {
+          "node": "clab-park-clab-phase3-15nodes-APP4",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:a4:39:23",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R1",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:17:4f:52",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R2",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:c2:84:dd",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R2",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:28:0c:46",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R3",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:ea:55:1b",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R3",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:8e:db:b7",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R4",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:95:ad:69",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}

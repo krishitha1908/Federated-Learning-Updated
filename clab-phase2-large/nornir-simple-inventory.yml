@@ -1,0 +1,151 @@
+---
+APP1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.19
+APP2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.21
+APP3:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.30
+APP4:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.14
+APP5:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.6
+APP6:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.16
+O1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.8
+O2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.3
+O3:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.5
+O4:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.13
+O5:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.12
+O6:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.31
+O7:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.18
+O8:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.28
+R1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.32
+R10:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.15
+R2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.11
+R3:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.25
+R4:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.26
+R5:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.17
+R6:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.10
+R7:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.2
+R8:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.33
+R9:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.29
+SW1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.24
+SW2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.22
+SW3:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.20
+SW4:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.9
+SW5:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.27
+SW6:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.23

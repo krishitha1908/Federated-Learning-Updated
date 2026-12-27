@@ -1,0 +1,49 @@
+all:
+  vars:
+    # The generated inventory is assumed to be used from the clab host.
+    # Hence no http proxy should be used. Therefore we make sure the http
+    # module does not attempt using any global http proxy.
+    ansible_httpapi_use_proxy: false
+  children:
+    linux:
+      hosts:
+        clab-phase2-simple-APP1:
+          ansible_host: 172.20.20.6
+        clab-phase2-simple-APP2:
+          ansible_host: 172.20.20.17
+        clab-phase2-simple-APP3:
+          ansible_host: 172.20.20.14
+        clab-phase2-simple-APP4:
+          ansible_host: 172.20.20.16
+        clab-phase2-simple-O1:
+          ansible_host: 172.20.20.15
+        clab-phase2-simple-O2:
+          ansible_host: 172.20.20.23
+        clab-phase2-simple-O3:
+          ansible_host: 172.20.20.9
+        clab-phase2-simple-O4:
+          ansible_host: 172.20.20.12
+        clab-phase2-simple-O5:
+          ansible_host: 172.20.20.10
+        clab-phase2-simple-R1:
+          ansible_host: 172.20.20.13
+        clab-phase2-simple-R2:
+          ansible_host: 172.20.20.2
+        clab-phase2-simple-R3:
+          ansible_host: 172.20.20.18
+        clab-phase2-simple-R4:
+          ansible_host: 172.20.20.20
+        clab-phase2-simple-R5:
+          ansible_host: 172.20.20.11
+        clab-phase2-simple-R6:
+          ansible_host: 172.20.20.21
+        clab-phase2-simple-R7:
+          ansible_host: 172.20.20.8
+        clab-phase2-simple-SW1:
+          ansible_host: 172.20.20.5
+        clab-phase2-simple-SW2:
+          ansible_host: 172.20.20.19
+        clab-phase2-simple-SW3:
+          ansible_host: 172.20.20.3
+        clab-phase2-simple-SW4:
+          ansible_host: 172.20.20.22
