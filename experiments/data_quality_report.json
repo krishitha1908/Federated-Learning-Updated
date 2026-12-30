@@ -1,0 +1,68 @@
+{
+  "title": "Data Quality Validation Report",
+  "timestamp": "",
+  "sections": {
+    "feature_whitelist": {
+      "allowed_features_count": 4,
+      "allowed_features": [
+        "interface_rx_bytes",
+        "interface_tx_bytes",
+        "cpu_usage_percent",
+        "memory_usage_percent"
+      ],
+      "forbidden_features_count": 7,
+      "forbidden_features": [
+        "scenario_id",
+        "experiment_id",
+        "fault_start_time",
+        "fault_end_time",
+        "configured_latency",
+        "configured_packet_loss",
+        "phase_in_experiment"
+      ],
+      "status": "PASS"
+    },
+    "forbidden_features": {
+      "normalized_files_checked": 5,
+      "forbidden_features_found": 0,
+      "status": "PASS"
+    },
+    "label_distribution": {
+      "total_experiments": 5,
+      "total_labels": 1200,
+      "label_counts": {
+        "Normal": 840,
+        "Symptomatic": 288,
+        "Root": 72
+      },
+      "label_percentages": {
+        "Normal": 70.0,
+        "Symptomatic": 24.0,
+        "Root": 6.0
+      },
+      "validation_issues": 0,
+      "status": "PASS"
+    },
+    "normalization": {
+      "sample_experiments": 5,
+      "mean_average": -0.1007411284856155,
+      "std_average": 1.580809769044307,
+      "normalization_issues": 0,
+      "status": "PASS"
+    },
+    "data_completeness": {
+      "measurement_files": 16,
+      "labeled_files": 5,
+      "normalized_files": 5,
+      "total_snapshots_per_experiment": 48,
+      "status": "PASS"
+    },
+    "summary": {
+      "overall_status": "PASS",
+      "violations": 0,
+      "warnings": 0,
+      "ready_for_training": true,
+      "notes": "Data is ready for GNN training"
+    }
+  }
+}

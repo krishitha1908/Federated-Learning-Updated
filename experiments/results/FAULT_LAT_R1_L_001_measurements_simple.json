@@ -1,0 +1,28 @@
+{
+  "scenario_id": "FAULT_LAT_R1_L_001",
+  "scenario_metadata": {
+    "type": "single_fault",
+    "fault_type": "latency",
+    "target_node": "R1",
+    "severity": "low",
+    "configured_latency_ms": 200
+  },
+  "measurements": {
+    "baseline": {
+      "snapshots_collected": 18,
+      "duration_seconds": 180
+    },
+    "faulty": {
+      "snapshots_collected": 18,
+      "duration_seconds": 180
+    },
+    "recovery": {
+      "snapshots_collected": 12,
+      "duration_seconds": 120
+    }
+  },
+  "summary": {
+    "total_snapshots": 48,
+    "timestamp": "2026-12-30T14:58:13Z"
+  }
+}

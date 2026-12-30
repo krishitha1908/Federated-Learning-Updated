@@ -1,0 +1,247 @@
+# Feature Whitelist Configuration
+# Defines which features are allowed in the model training dataset
+# Prevents label leakage by excluding scenario metadata and timing information
+
+# ALLOWED FEATURES (can be used for ML training)
+allowed_features:
+  
+  network_metrics:
+    description: "Real measured network metrics"
+    features:
+      - name: "ping_rtt_ms"
+        source: "ICMP ping between nodes"
+        unit: "milliseconds"
+        note: "Measured value, not configured value"
+        
+      - name: "ping_jitter_ms"
+        source: "Variance in ping RTT"
+        unit: "milliseconds"
+        note: "Standard deviation of RTT"
+        
+      - name: "ping_loss_percent"
+        source: "Failed ping packets"
+        unit: "percentage (0-100)"
+        note: "Measured success rate"
+        
+      - name: "iperf3_throughput_mbps"
+        source: "Active iperf3 flow measurement"
+        unit: "megabits per second"
+        note: "Actual achieved throughput"
+        
+      - name: "iperf3_loss_packets"
+        source: "Lost packets in iperf3 flow"
+        unit: "count"
+        note: "Independently measured"
+        
+      - name: "iperf3_loss_percent"
+        source: "Packet loss percentage"
+        unit: "percentage (0-100)"
+        note: "Independently measured"
+        
+      - name: "iperf3_rtt_ms"
+        source: "RTT measured by iperf3"
+        unit: "milliseconds"
+        note: "From -R or latency report"
+
+  device_metrics:
+    description: "Per-node system and interface metrics"
+    features:
+      - name: "interface_rx_bytes"
+        source: "/proc/net/dev or ethtool statistics"
+        unit: "bytes"
+        note: "Received bytes counter"
+        
+      - name: "interface_tx_bytes"
+        source: "/proc/net/dev or ethtool statistics"
+        unit: "bytes"
+        note: "Transmitted bytes counter"
+        
+      - name: "interface_rx_packets"
+        source: "/proc/net/dev or ethtool statistics"
+        unit: "count"
+        note: "Received packets counter"
+        
+      - name: "interface_tx_packets"
+        source: "/proc/net/dev or ethtool statistics"
+        unit: "count"
+        note: "Transmitted packets counter"
+        
+      - name: "interface_rx_errors"
+        source: "/proc/net/dev or ethtool statistics"
+        unit: "count"
+        note: "RX error counter"
+        
+      - name: "interface_tx_errors"
+        source: "/proc/net/dev or ethtool statistics"
+        unit: "count"
+        note: "TX error counter"
+        
+      - name: "interface_rx_dropped"
+        source: "/proc/net/dev or ethtool statistics"
+        unit: "count"
+        note: "Dropped RX packets"
+        
+      - name: "interface_tx_dropped"
+        source: "/proc/net/dev or ethtool statistics"
+        unit: "count"
+        note: "Dropped TX packets"
+        
+      - name: "cpu_usage_percent"
+        source: "/proc/stat"
+        unit: "percentage (0-100)"
+        note: "Per-node CPU utilization"
+        
+      - name: "memory_usage_percent"
+        source: "/proc/meminfo"
+        unit: "percentage (0-100)"
+        note: "Per-node memory utilization"
+        
+      - name: "interface_status"
+        source: "ip link show"
+        unit: "boolean (up/down)"
+        note: "Interface operational status"
+
+  derived_metrics:
+    description: "Metrics computed from network counters"
+    features:
+      - name: "interface_rx_rate_mbps"
+        source: "interface_rx_bytes delta / time interval"
+        unit: "megabits per second"
+        note: "Derived from counter differences"
+        
+      - name: "interface_tx_rate_mbps"
+        source: "interface_tx_bytes delta / time interval"
+        unit: "megabits per second"
+        note: "Derived from counter differences"
+        
+      - name: "interface_error_rate"
+        source: "(rx_errors + tx_errors) / total_packets"
+        unit: "ratio (0-1)"
+        note: "Error percentage"
+        
+      - name: "packet_retransmission_ratio"
+        source: "TCP retransmissions / total TCP packets"
+        unit: "ratio (0-1)"
+        note: "From ss -s or tcp_extended_stats"
+
+# FORBIDDEN FEATURES (explicitly disallowed)
+forbidden_features:
+  
+  scenario_metadata:
+    description: "Experiment metadata that leaks label information"
+    features:
+      - name: "scenario_id"
+        reason: "Directly identifies the fault scenario"
+        
+      - name: "fault_id"
+        reason: "Directly identifies fault type and configuration"
+        
+      - name: "experiment_id"
+        reason: "Unique identifier per experiment"
+        
+      - name: "run_number"
+        reason: "Could correlate with fault type patterns"
+
+  timing_metadata:
+    description: "Timing information that reveals fault window"
+    features:
+      - name: "fault_start_time"
+        reason: "Directly reveals when fault begins"
+        
+      - name: "fault_end_time"
+        reason: "Directly reveals when fault ends"
+        
+      - name: "fault_duration_seconds"
+        reason: "Leaks fault window information"
+        
+      - name: "fault_injection_timestamp"
+        reason: "Reveals fault timing"
+        
+      - name: "time_since_fault_start"
+        reason: "Leaks fault phase information"
+        
+      - name: "time_until_fault_end"
+        reason: "Leaks fault phase information"
+        
+      - name: "phase_in_experiment"
+        reason: "Directly indicates baseline/fault/recovery phases"
+
+  configured_values:
+    description: "Configured fault parameters (not measured)"
+    features:
+      - name: "configured_latency_ms"
+        reason: "Configuration parameter, not measured effect"
+        note: "Use ping_rtt_ms or iperf3_rtt_ms instead"
+        
+      - name: "configured_packet_loss_percent"
+        reason: "Configuration parameter, not measured effect"
+        note: "Use ping_loss_percent or iperf3_loss_percent instead"
+        
+      - name: "configured_bandwidth_mbps"
+        reason: "Configuration parameter, not measured effect"
+        note: "Use iperf3_throughput_mbps instead"
+        
+      - name: "configured_cpu_stress_percent"
+        reason: "Configuration target, not measured usage"
+        note: "Use cpu_usage_percent instead"
+        
+      - name: "configured_jitter_ms"
+        reason: "Configuration parameter, not measured effect"
+        note: "Use ping_jitter_ms instead"
+
+  target_information:
+    description: "Information about which node was targeted"
+    features:
+      - name: "fault_target_node"
+        reason: "Directly reveals root cause node"
+        
+      - name: "fault_severity"
+        reason: "Leaks fault magnitude information"
+        
+      - name: "fault_type"
+        reason: "Directly leaks fault type"
+
+# Validation Rules
+validation:
+  check_whitelist_during_training: true
+  raise_error_on_forbidden_feature: true
+  log_all_features_before_training: true
+  
+  per_node_allowed_features_count: 25  # Approximate expected count
+  
+  checks_to_perform:
+    - name: "No scenario metadata"
+      rule: "No feature names containing 'scenario', 'experiment', or 'fault_id'"
+      
+    - name: "No timing leakage"
+      rule: "No feature names containing 'time', 'start', 'end', or 'phase'"
+      
+    - name: "No configured values"
+      rule: "No feature names containing 'configured', 'config', or 'target'"
+      
+    - name: "Only measured values"
+      rule: "All network metrics must come from actual measurements (ping, iperf3, /proc)"
+
+# Feature Engineering Pipeline
+feature_engineering:
+  steps:
+    1_load_raw_metrics: "Load collected metrics from experiment"
+    2_extract_configured_values: "Parse scenario metadata for reference only"
+    3_validate_whitelist: "Check all features against whitelist"
+    4_drop_forbidden: "Remove any forbidden features"
+    5_calculate_derived: "Compute derived metrics from raw counters"
+    6_normalize_per_node: "Apply per-node z-score normalization"
+    7_final_validation: "Verify no leakage before output"
+    8_save_dataset: "Store final training dataset"
+
+# Output Dataset Structure
+output_dataset:
+  per_snapshot_fields:
+    - node_id: "Node identifier"
+    - timestamp: "Snapshot timestamp (UTC)"
+    - label: "Ground truth label (0=Normal, 1=Anomaly)"
+    - label_type: "Label classification (Normal/Root/Symptomatic)"
+    - all_whitelisted_features: "25+ allowed features"
+    - NO_forbidden_features: "MUST NOT include any forbidden features"
+    - NO_scenario_metadata: "MUST NOT include experiment IDs or fault IDs"
+    - NO_timing_metadata: "MUST NOT include fault timing information"

@@ -1,0 +1,218 @@
+# Fault Scenarios Configuration
+# Defines systematic matrix of fault types, targets, and severities
+# Total: 5 fault types × 8 targets × 3 severities × 3 reps = 360 scenarios
+# Plus: 20 compound-fault scenarios + 20 normal-only scenarios = ~400 total
+
+# Fault Types Definition
+fault_types:
+  latency:
+    description: "Network latency/delay injection"
+    unit: "milliseconds"
+    severities:
+      low:
+        min_value: 10
+        max_value: 20
+        description: "Barely noticeable (10-20ms additional latency)"
+      medium:
+        min_value: 50
+        max_value: 100
+        description: "Noticeable impact (50-100ms additional latency)"
+      high:
+        min_value: 200
+        max_value: 500
+        description: "Severe degradation (200-500ms additional latency)"
+    implementation: "tc qdisc netem delay"
+    detection_method: "ping RTT, iperf3 latency"
+
+  packet_loss:
+    description: "Random packet loss injection"
+    unit: "percentage"
+    severities:
+      low:
+        min_value: 1
+        max_value: 2
+        description: "Light packet loss (1-2%)"
+      medium:
+        min_value: 5
+        max_value: 10
+        description: "Moderate packet loss (5-10%)"
+      high:
+        min_value: 20
+        max_value: 30
+        description: "Severe packet loss (20-30%)"
+    implementation: "tc qdisc netem loss"
+    detection_method: "ping success rate, iperf3 lost packets"
+
+  link_down:
+    description: "Complete link failure"
+    unit: "boolean (interface down)"
+    severities:
+      low:
+        description: "Link down on non-critical interface"
+        rerouting_possible: true
+      medium:
+        description: "Link down on important interface"
+        rerouting_difficult: true
+      high:
+        description: "Link down on critical/only interface"
+        network_partition_risk: true
+    implementation: "ip link set dev <interface> down"
+    detection_method: "interface status, ping connectivity"
+
+  bandwidth_limit:
+    description: "Network bandwidth constraint"
+    unit: "megabits per second (Mbps)"
+    severities:
+      low:
+        min_value: 50
+        max_value: 100
+        description: "Moderate bandwidth reduction (50-100 Mbps)"
+      medium:
+        min_value: 10
+        max_value: 50
+        description: "Significant bandwidth reduction (10-50 Mbps)"
+      high:
+        min_value: 1
+        max_value: 10
+        description: "Severe bandwidth constraint (1-10 Mbps)"
+    implementation: "tc qdisc tbf"
+    detection_method: "iperf3 throughput measurement"
+
+  cpu_stress:
+    description: "CPU resource consumption on node"
+    unit: "percentage"
+    severities:
+      low:
+        min_value: 25
+        max_value: 40
+        description: "Light CPU stress (25-40%)"
+      medium:
+        min_value: 60
+        max_value: 80
+        description: "Moderate CPU stress (60-80%)"
+      high:
+        min_value: 90
+        max_value: 100
+        description: "High CPU stress (90-100%)"
+    implementation: "stress-ng --cpu N"
+    detection_method: "top, /proc/stat CPU usage"
+
+  jitter:
+    description: "Variable network delay (jitter)"
+    unit: "milliseconds"
+    severities:
+      low:
+        min_value: 2
+        max_value: 5
+        description: "Light jitter (±2-5ms)"
+      medium:
+        min_value: 10
+        max_value: 25
+        description: "Moderate jitter (±10-25ms)"
+      high:
+        min_value: 50
+        max_value: 100
+        description: "High jitter (±50-100ms)"
+    implementation: "tc qdisc netem jitter"
+    detection_method: "ping variance, iperf3 latency std dev"
+
+  packet_corruption:
+    description: "Random packet corruption"
+    unit: "percentage"
+    severities:
+      low:
+        min_value: 0.5
+        max_value: 1
+        description: "Light corruption (0.5-1%)"
+      medium:
+        min_value: 2
+        max_value: 5
+        description: "Moderate corruption (2-5%)"
+      high:
+        min_value: 10
+        max_value: 20
+        description: "High corruption (10-20%)"
+    implementation: "tc qdisc netem corrupt"
+    detection_method: "ICMP error rates, TCP retransmissions"
+
+# Target Nodes Definition
+# 15 total nodes across 3 layers
+target_nodes:
+  optical_layer:
+    nodes: ["R1", "R2", "R3", "R4", "R5"]
+    description: "Optical router nodes"
+    expected_failures_impact: "Network-wide"
+    
+  router_layer:
+    nodes: ["CORE1", "CORE2", "CORE3", "EDGE1", "EDGE2"]
+    description: "IP router and edge nodes"
+    expected_failures_impact: "Routing and forwarding"
+    
+  application_layer:
+    nodes: ["APP1", "APP2", "APP3", "APP4", "APP5"]
+    description: "Application servers"
+    expected_failures_impact: "Service availability"
+
+# Select 8 nodes for primary targeting (at least 2 per layer)
+primary_targets:
+  - "R1"      # Optical layer - primary
+  - "R2"      # Optical layer - primary
+  - "CORE1"   # Router layer - primary
+  - "EDGE1"   # Router layer - secondary
+  - "APP1"    # Application layer - primary
+  - "APP2"    # Application layer - primary
+  - "APP3"    # Application layer - tertiary
+  - "APP4"    # Application layer - quaternary
+
+# Severities
+severities:
+  - "low"
+  - "medium"
+  - "high"
+
+# Repetitions per configuration
+repetitions: 3  # 3 runs per (fault_type, target, severity) combination
+
+# Compound Faults (special cases)
+compound_faults:
+  count: 20
+  examples:
+    - combination: "latency + packet_loss"
+      targets: "CORE1, APP1"
+      description: "Simultaneous latency and packet loss on critical path"
+    - combination: "cpu_stress + bandwidth_limit"
+      targets: "CORE2"
+      description: "CPU bottleneck combined with bandwidth constraint"
+    - combination: "link_down + jitter"
+      targets: "EDGE1, APP2"
+      description: "Link failure with jitter on failover path"
+
+# Normal-Only Scenarios (no faults)
+normal_scenarios:
+  count: 20
+  purpose: "Baseline for model training, sanity checks"
+  duration_seconds: 300  # Collect for same duration as fault experiments
+
+# Scenario Metadata
+scenario_metadata:
+  include_fields:
+    - scenario_id: "Unique identifier (e.g., FAULT_LAT_R1_LOW_001)"
+    - fault_type: "Type of fault"
+    - target_node: "Node where fault is injected"
+    - severity: "Fault severity level"
+    - repetition: "Repetition number (1-3)"
+    - configured_values: "Parameters used for injection"
+    - expected_duration: "Expected fault window duration"
+    - timestamp_created: "When scenario was generated"
+    
+  exclude_from_features: true  # Do NOT use scenario metadata as ML features
+
+# Validation Rules
+validation:
+  total_single_fault_scenarios: 360  # 5 × 8 × 3 × 3
+  total_compound_fault_scenarios: 20
+  total_normal_scenarios: 20
+  total_expected: 400
+  
+  per_node_scenario_count: 45  # (5 fault types × 3 severities × 3 reps)
+  per_fault_type_scenario_count: 72  # (8 targets × 3 severities × 3 reps)

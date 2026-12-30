@@ -1,0 +1,46 @@
+# Experiment Timing Configuration
+# Standardized timeline for all fault injection experiments
+# This ensures consistent snapshot collection and fault coverage
+
+# Phase definitions
+phases:
+  baseline:
+    duration_seconds: 180  # 3 minutes - baseline telemetry collection
+    description: "Collect normal operation metrics before fault injection"
+    
+  fault_active:
+    min_duration_seconds: 180  # 3 minutes minimum
+    max_duration_seconds: 300  # 5 minutes maximum
+    description: "Active fault injection window"
+    
+  recovery:
+    min_duration_seconds: 120  # 2 minutes minimum
+    max_duration_seconds: 180  # 3 minutes maximum
+    description: "Observe system recovery after fault removal"
+
+# Snapshot collection settings
+snapshot_collection:
+  interval_seconds: 10  # Collect snapshot every 10 seconds
+  expected_snapshots_per_experiment: 20  # ~20 total snapshots
+  expected_faulty_snapshots: 6  # 6-10 faulty snapshots per experiment
+
+# Calculated values (for reference)
+calculated:
+  min_total_duration_seconds: 480  # 180 + 180 + 120
+  max_total_duration_seconds: 660  # 180 + 300 + 180
+  min_faulty_snapshots: 6  # 180s / 10s interval
+  max_faulty_snapshots: 10  # 300s / 10s interval
+
+# CLI override flags
+overrides:
+  enable_extended_baseline: false  # Allow extending baseline for debugging
+  enable_extended_recovery: false  # Allow extending recovery for analysis
+  skip_baseline: false  # Skip baseline (use existing)
+  skip_recovery: false  # Skip recovery phase
+
+# Fault injection timing precision
+timing_precision:
+  clock_sync_enabled: true  # Sync clocks between nodes before experiment
+  clock_tolerance_ms: 100  # Allow ±100ms clock difference
+  fault_start_delay_ms: 50  # Delay between command and actual fault injection
+  fault_stop_delay_ms: 50  # Delay between command and actual fault removal

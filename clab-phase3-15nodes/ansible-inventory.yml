@@ -1,39 +1,64 @@
+---
 all:
-  vars:
-    # The generated inventory is assumed to be used from the clab host.
-    # Hence no http proxy should be used. Therefore we make sure the http
-    # module does not attempt using any global http proxy.
-    ansible_httpapi_use_proxy: false
+  hosts:
+    optical_layer:
+      children:
+        - optical_nodes
+    router_layer:
+      children:
+        - router_nodes
+    app_layer:
+      children:
+        - app_nodes
+
   children:
-    linux:
+    optical_nodes:
       hosts:
-        clab-phase3-15nodes-APP1:
-          ansible_host: 172.20.20.3
-        clab-phase3-15nodes-APP2:
-          ansible_host: 172.20.20.8
-        clab-phase3-15nodes-APP3:
-          ansible_host: 172.20.20.12
-        clab-phase3-15nodes-APP4:
-          ansible_host: 172.20.20.7
-        clab-phase3-15nodes-O1:
-          ansible_host: 172.20.20.9
-        clab-phase3-15nodes-O2:
-          ansible_host: 172.20.20.10
-        clab-phase3-15nodes-O3:
-          ansible_host: 172.20.20.5
-        clab-phase3-15nodes-R1:
-          ansible_host: 172.20.20.15
-        clab-phase3-15nodes-R2:
-          ansible_host: 172.20.20.13
-        clab-phase3-15nodes-R3:
-          ansible_host: 172.20.20.14
-        clab-phase3-15nodes-R4:
-          ansible_host: 172.20.20.4
-        clab-phase3-15nodes-SW1:
-          ansible_host: 172.20.20.11
-        clab-phase3-15nodes-SW2:
-          ansible_host: 172.20.20.16
-        clab-phase3-15nodes-SW3:
-          ansible_host: 172.20.20.17
-        clab-phase3-15nodes-SW4:
-          ansible_host: 172.20.20.18
+        R1:
+          ansible_host: "clab-phase3-15nodes-r1"
+          ansible_connection: docker
+        R2:
+          ansible_host: "clab-phase3-15nodes-r2"
+          ansible_connection: docker
+        R3:
+          ansible_host: "clab-phase3-15nodes-r3"
+          ansible_connection: docker
+        R4:
+          ansible_host: "clab-phase3-15nodes-r4"
+          ansible_connection: docker
+        R5:
+          ansible_host: "clab-phase3-15nodes-r5"
+          ansible_connection: docker
+
+    router_nodes:
+      hosts:
+        CORE1:
+          ansible_host: "clab-phase3-15nodes-core1"
+          ansible_connection: docker
+        CORE2:
+          ansible_host: "clab-phase3-15nodes-core2"
+          ansible_connection: docker
+        EDGE1:
+          ansible_host: "clab-phase3-15nodes-edge1"
+          ansible_connection: docker
+        EDGE2:
+          ansible_host: "clab-phase3-15nodes-edge2"
+          ansible_connection: docker
+
+    app_nodes:
+      hosts:
+        APP1:
+          ansible_host: "clab-phase3-15nodes-app1"
+          ansible_connection: docker
+        APP2:
+          ansible_host: "clab-phase3-15nodes-app2"
+          ansible_connection: docker
+        APP3:
+          ansible_host: "clab-phase3-15nodes-app3"
+          ansible_connection: docker
+        APP4:
+          ansible_host: "clab-phase3-15nodes-app4"
+          ansible_connection: docker
+        APP5:
+          ansible_host: "clab-phase3-15nodes-app5"
+          ansible_connection: docker

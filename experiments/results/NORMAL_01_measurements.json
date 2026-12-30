@@ -1,0 +1,1800 @@
+{
+  "scenario_id": "NORMAL_01",
+  "scenario_metadata": {
+    "type": "normal_only",
+    "fault_type": "none",
+    "target_node": "none",
+    "severity": "none",
+    "timestamp": "2026-12-30T15:18:17.810838"
+  },
+  "measurements": {
+    "baseline": {
+      "0": {
+        "phase": "baseline",
+        "snapshot_number": 0,
+        "timestamp": "2026-12-30T15:18:17.810838",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 947940,
+            "interface_tx_bytes": 934511,
+            "cpu_usage_percent": 10.4270351401926,
+            "memory_usage_percent": 32.4459642856967
+          },
+          "R2": {
+            "interface_rx_bytes": 1008612,
+            "interface_tx_bytes": 805686,
+            "cpu_usage_percent": 20.69674777666729,
+            "memory_usage_percent": 38.08451697989295
+          },
+          "APP1": {
+            "interface_rx_bytes": 995536,
+            "interface_tx_bytes": 1046928,
+            "cpu_usage_percent": 16.79673755340893,
+            "memory_usage_percent": 36.56656961222765
+          },
+          "APP2": {
+            "interface_rx_bytes": 1070736,
+            "interface_tx_bytes": 928142,
+            "cpu_usage_percent": 22.386477516728426,
+            "memory_usage_percent": 36.447539365981406
+          },
+          "APP3": {
+            "interface_rx_bytes": 1243420,
+            "interface_tx_bytes": 909663,
+            "cpu_usage_percent": 23.564964643135305,
+            "memory_usage_percent": 38.19087556614217
+          }
+        }
+      },
+      "1": {
+        "phase": "baseline",
+        "snapshot_number": 1,
+        "timestamp": "2026-12-30T15:18:17.810838",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 596398,
+            "interface_tx_bytes": 891200,
+            "cpu_usage_percent": 23.487919802353694,
+            "memory_usage_percent": 17.49923261877352
+          },
+          "R2": {
+            "interface_rx_bytes": 1040121,
+            "interface_tx_bytes": 845154,
+            "cpu_usage_percent": 20.498481019549278,
+            "memory_usage_percent": 53.961573266474446
+          },
+          "APP1": {
+            "interface_rx_bytes": 1062122,
+            "interface_tx_bytes": 1106605,
+            "cpu_usage_percent": 17.919265300755256,
+            "memory_usage_percent": 52.900974645604066
+          },
+          "APP2": {
+            "interface_rx_bytes": 810429,
+            "interface_tx_bytes": 885756,
+            "cpu_usage_percent": 5.3293883044366055,
+            "memory_usage_percent": 33.74990084985469
+          },
+          "APP3": {
+            "interface_rx_bytes": 1014905,
+            "interface_tx_bytes": 1149378,
+            "cpu_usage_percent": 20.87958244871289,
+            "memory_usage_percent": 49.19250044809057
+          }
+        }
+      },
+      "2": {
+        "phase": "baseline",
+        "snapshot_number": 2,
+        "timestamp": "2026-12-30T15:18:17.810838",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 989446,
+            "interface_tx_bytes": 867916,
+            "cpu_usage_percent": 22.738991185031054,
+            "memory_usage_percent": 43.87989250291622
+          },
+          "R2": {
+            "interface_rx_bytes": 894037,
+            "interface_tx_bytes": 724749,
+            "cpu_usage_percent": 21.482999545899837,
+            "memory_usage_percent": 58.05436504140822
+          },
+          "APP1": {
+            "interface_rx_bytes": 1051186,
+            "interface_tx_bytes": 877714,
+            "cpu_usage_percent": 24.426137064345223,
+            "memory_usage_percent": 28.40351770592089
+          },
+          "APP2": {
+            "interface_rx_bytes": 754188,
+            "interface_tx_bytes": 990453,
+            "cpu_usage_percent": 26.133957181579454,
+            "memory_usage_percent": 46.94411158773116
+          },
+          "APP3": {
+            "interface_rx_bytes": 1011438,
+            "interface_tx_bytes": 989297,
+            "cpu_usage_percent": 23.60246466666722,
+            "memory_usage_percent": 57.888736014892004
+          }
+        }
+      },
+      "3": {
+        "phase": "baseline",
+        "snapshot_number": 3,
+        "timestamp": "2026-12-30T15:18:17.810838",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 1029386,
+            "interface_tx_bytes": 955763,
+            "cpu_usage_percent": 22.63424933794316,
+            "memory_usage_percent": 43.37732224440857
+          },
+          "R2": {
+            "interface_rx_bytes": 997747,
+            "interface_tx_bytes": 954065,
+            "cpu_usage_percent": 20.065295826674546,
+            "memory_usage_percent": 33.00970464167202
+          },
+          "APP1": {
+            "interface_rx_bytes": 931613,
+            "interface_tx_bytes": 840610,
+            "cpu_usage_percent": 19.57979636563102,
+            "memory_usage_percent": 34.738620009267805
+          },
+          "APP2": {
+            "interface_rx_bytes": 971308,
+            "interface_tx_bytes": 995073,
+            "cpu_usage_percent": 17.620053691212853,
+            "memory_usage_percent": 33.71204659800459
+          },
+          "APP3": {
+            "interface_rx_bytes": 937122,
+            "interface_tx_bytes": 1141494,
+            "cpu_usage_percent": 15.554707424717002,
+            "memory_usage_percent": 41.18177881921109
+          }
+        }
+      },
+      "4": {
+        "phase": "baseline",
+        "snapshot_number": 4,
+        "timestamp": "2026-12-30T15:18:17.810838",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 970121,
+            "interface_tx_bytes": 1009077,
+            "cpu_usage_percent": 14.657995721966183,
+            "memory_usage_percent": 43.19658647785215
+          },
+          "R2": {
+            "interface_rx_bytes": 1067749,
+            "interface_tx_bytes": 1152114,
+            "cpu_usage_percent": 15.170741293271767,
+            "memory_usage_percent": 42.58184489745459
+          },
+          "APP1": {
+            "interface_rx_bytes": 902111,
+            "interface_tx_bytes": 914175,
+            "cpu_usage_percent": 17.336567901188648,
+            "memory_usage_percent": 33.27279248634714
+          },
+          "APP2": {
+            "interface_rx_bytes": 1048545,
+            "interface_tx_bytes": 1040512,
+            "cpu_usage_percent": 16.32521754952508,
+            "memory_usage_percent": 25.593006065358423
+          },
+          "APP3": {
+            "interface_rx_bytes": 1048733,
+            "interface_tx_bytes": 1012932,
+            "cpu_usage_percent": 25.227358820591988,
+            "memory_usage_percent": 46.55257806302022
+          }
+        }
+      },
+      "5": {
+        "phase": "baseline",
+        "snapshot_number": 5,
+        "timestamp": "2026-12-30T15:18:17.810838",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 977604,
+            "interface_tx_bytes": 959345,
+            "cpu_usage_percent": 20.88560579810325,
+            "memory_usage_percent": 35.3969987354083
+          },
+          "R2": {
+            "interface_rx_bytes": 928171,
+            "interface_tx_bytes": 916034,
+            "cpu_usage_percent": 18.99499193738141,
+            "memory_usage_percent": 44.75959744393372
+          },
+          "APP1": {
+            "interface_rx_bytes": 1007201,
+            "interface_tx_bytes": 963124,
+            "cpu_usage_percent": 20.452484028041,
+            "memory_usage_percent": 45.43778157084308
+          },
+          "APP2": {
+            "interface_rx_bytes": 1053960,
+            "interface_tx_bytes": 1007805,
+            "cpu_usage_percent": 11.807885882228124,
+            "memory_usage_percent": 54.15410286358023
+          },
+          "APP3": {
+            "interface_rx_bytes": 1180479,
+            "interface_tx_bytes": 1014984,
+            "cpu_usage_percent": 28.317809765370733,
+            "memory_usage_percent": 31.14057267808076
+          }
+        }
+      },
+      "6": {
+        "phase": "baseline",
+        "snapshot_number": 6,
+        "timestamp": "2026-12-30T15:18:17.810838",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 942246,
+            "interface_tx_bytes": 1168207,
+            "cpu_usage_percent": 21.094621321167352,
+            "memory_usage_percent": 45.31295155496599
+          },
+          "R2": {
+            "interface_rx_bytes": 1017117,
+            "interface_tx_bytes": 987785,
+            "cpu_usage_percent": 20.206833371986306,
+            "memory_usage_percent": 41.73525290002292
+          },
+          "APP1": {
+            "interface_rx_bytes": 1052037,
+            "interface_tx_bytes": 1099279,
+            "cpu_usage_percent": 14.796271921426829,
+            "memory_usage_percent": 50.02408835721778
+          },
+          "APP2": {
+            "interface_rx_bytes": 1100920,
+            "interface_tx_bytes": 1002723,
+            "cpu_usage_percent": 14.975990582628524,
+            "memory_usage_percent": 38.56105186518605
+          },
+          "APP3": {
+            "interface_rx_bytes": 947000,
+            "interface_tx_bytes": 1114920,
+            "cpu_usage_percent": 23.102961094745257,
+            "memory_usage_percent": 39.75068827374478
+          }
+        }
+      },
+      "7": {
+        "phase": "baseline",
+        "snapshot_number": 7,
+        "timestamp": "2026-12-30T15:18:17.810838",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 907962,
+            "interface_tx_bytes": 999250,
+            "cpu_usage_percent": 21.94704603625877,
+            "memory_usage_percent": 48.72285681660319
+          },
+          "R2": {
+            "interface_rx_bytes": 857868,
+            "interface_tx_bytes": 1117959,
+            "cpu_usage_percent": 14.80208775247446,
+            "memory_usage_percent": 30.87690693049538
+          },
+          "APP1": {
+            "interface_rx_bytes": 988067,
+            "interface_tx_bytes": 1099204,
+            "cpu_usage_percent": 25.42813311801952,
+            "memory_usage_percent": 28.31226902044851
+          },
+          "APP2": {
+            "interface_rx_bytes": 1018179,
+            "interface_tx_bytes": 876091,
+            "cpu_usage_percent": 11.357776466392343,
+            "memory_usage_percent": 45.75058248219459
+          },
+          "APP3": {
+            "interface_rx_bytes": 754487,
+            "interface_tx_bytes": 1075263,
+            "cpu_usage_percent": 28.039672733773482,
+            "memory_usage_percent": 32.4708223850425
+          }
+        }
+      },
+      "8": {
+        "phase": "baseline",
+        "snapshot_number": 8,
+        "timestamp": "2026-12-30T15:18:17.810838",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 931925,
+            "interface_tx_bytes": 1047825,
+            "cpu_usage_percent": 20.91990579582476,
+            "memory_usage_percent": 38.96032294128788
+          },
+          "R2": {
+            "interface_rx_bytes": 819595,
+            "interface_tx_bytes": 1030630,
+            "cpu_usage_percent": 8.568103483953038,
+            "memory_usage_percent": 29.791314957815516
+          },
+          "APP1": {
+            "interface_rx_bytes": 972696,
+            "interface_tx_bytes": 928728,
+            "cpu_usage_percent": 16.50348979626373,
+            "memory_usage_percent": 40.827974530948914
+          },
+          "APP2": {
+            "interface_rx_bytes": 996504,
+            "interface_tx_bytes": 1172114,
+            "cpu_usage_percent": 17.84230985136768,
+            "memory_usage_percent": 34.42023486232988
+          },
+          "APP3": {
+            "interface_rx_bytes": 1055483,
+            "interface_tx_bytes": 1078499,
+            "cpu_usage_percent": 22.687027470128296,
+            "memory_usage_percent": 45.47904151163458
+          }
+        }
+      },
+      "9": {
+        "phase": "baseline",
+        "snapshot_number": 9,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 888823,
+            "interface_tx_bytes": 1073645,
+            "cpu_usage_percent": 18.432077887609317,
+            "memory_usage_percent": 53.628858905749745
+          },
+          "R2": {
+            "interface_rx_bytes": 985701,
+            "interface_tx_bytes": 1026568,
+            "cpu_usage_percent": 21.778957693657695,
+            "memory_usage_percent": 43.21987830710588
+          },
+          "APP1": {
+            "interface_rx_bytes": 1032197,
+            "interface_tx_bytes": 899854,
+            "cpu_usage_percent": 16.365373378342543,
+            "memory_usage_percent": 45.987196029497596
+          },
+          "APP2": {
+            "interface_rx_bytes": 1150391,
+            "interface_tx_bytes": 906459,
+            "cpu_usage_percent": 19.93827086600533,
+            "memory_usage_percent": 34.07746612046187
+          },
+          "APP3": {
+            "interface_rx_bytes": 962330,
+            "interface_tx_bytes": 1021174,
+            "cpu_usage_percent": 24.37900568372639,
+            "memory_usage_percent": 52.4028016041828
+          }
+        }
+      },
+      "10": {
+        "phase": "baseline",
+        "snapshot_number": 10,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 1055356,
+            "interface_tx_bytes": 964678,
+            "cpu_usage_percent": 17.796311564744673,
+            "memory_usage_percent": 33.510907951920544
+          },
+          "R2": {
+            "interface_rx_bytes": 996039,
+            "interface_tx_bytes": 925712,
+            "cpu_usage_percent": 20.533870699457193,
+            "memory_usage_percent": 44.753937199409606
+          },
+          "APP1": {
+            "interface_rx_bytes": 1060640,
+            "interface_tx_bytes": 1172060,
+            "cpu_usage_percent": 27.716946590372423,
+            "memory_usage_percent": 38.61591557294708
+          },
+          "APP2": {
+            "interface_rx_bytes": 1053929,
+            "interface_tx_bytes": 953553,
+            "cpu_usage_percent": 17.43483243858871,
+            "memory_usage_percent": 38.02909666676474
+          },
+          "APP3": {
+            "interface_rx_bytes": 777041,
+            "interface_tx_bytes": 1012833,
+            "cpu_usage_percent": 26.25105462921913,
+            "memory_usage_percent": 52.38594193999323
+          }
+        }
+      },
+      "11": {
+        "phase": "baseline",
+        "snapshot_number": 11,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 830634,
+            "interface_tx_bytes": 1075837,
+            "cpu_usage_percent": 24.57608135960055,
+            "memory_usage_percent": 52.46262718109099
+          },
+          "R2": {
+            "interface_rx_bytes": 1014457,
+            "interface_tx_bytes": 1143957,
+            "cpu_usage_percent": 24.890081664852907,
+            "memory_usage_percent": 43.06988169472474
+          },
+          "APP1": {
+            "interface_rx_bytes": 907466,
+            "interface_tx_bytes": 925893,
+            "cpu_usage_percent": 30.64335553582201,
+            "memory_usage_percent": 48.89828476127612
+          },
+          "APP2": {
+            "interface_rx_bytes": 933639,
+            "interface_tx_bytes": 1089640,
+            "cpu_usage_percent": 16.850238899743516,
+            "memory_usage_percent": 41.21604515138891
+          },
+          "APP3": {
+            "interface_rx_bytes": 923100,
+            "interface_tx_bytes": 967283,
+            "cpu_usage_percent": 24.880161235510965,
+            "memory_usage_percent": 52.89169144739829
+          }
+        }
+      },
+      "12": {
+        "phase": "baseline",
+        "snapshot_number": 12,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 1102584,
+            "interface_tx_bytes": 1010399,
+            "cpu_usage_percent": 22.509719702193124,
+            "memory_usage_percent": 32.87765166529869
+          },
+          "R2": {
+            "interface_rx_bytes": 1106988,
+            "interface_tx_bytes": 947129,
+            "cpu_usage_percent": 19.213875457644967,
+            "memory_usage_percent": 29.588780224803287
+          },
+          "APP1": {
+            "interface_rx_bytes": 1116452,
+            "interface_tx_bytes": 1080671,
+            "cpu_usage_percent": 15.293326625492792,
+            "memory_usage_percent": 43.171169737101074
+          },
+          "APP2": {
+            "interface_rx_bytes": 1038346,
+            "interface_tx_bytes": 887623,
+            "cpu_usage_percent": 18.521498096450784,
+            "memory_usage_percent": 48.889573075681554
+          },
+          "APP3": {
+            "interface_rx_bytes": 1023565,
+            "interface_tx_bytes": 1209992,
+            "cpu_usage_percent": 14.95980551200553,
+            "memory_usage_percent": 32.2021999544811
+          }
+        }
+      },
+      "13": {
+        "phase": "baseline",
+        "snapshot_number": 13,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 928406,
+            "interface_tx_bytes": 1034208,
+            "cpu_usage_percent": 21.193195060401937,
+            "memory_usage_percent": 35.381494213347914
+          },
+          "R2": {
+            "interface_rx_bytes": 1202061,
+            "interface_tx_bytes": 1043714,
+            "cpu_usage_percent": 31.580910622398513,
+            "memory_usage_percent": 42.2947451804582
+          },
+          "APP1": {
+            "interface_rx_bytes": 786951,
+            "interface_tx_bytes": 720878,
+            "cpu_usage_percent": 21.534385106475316,
+            "memory_usage_percent": 42.69121347450412
+          },
+          "APP2": {
+            "interface_rx_bytes": 995025,
+            "interface_tx_bytes": 1053043,
+            "cpu_usage_percent": 17.978598973373774,
+            "memory_usage_percent": 44.08446380002608
+          },
+          "APP3": {
+            "interface_rx_bytes": 951831,
+            "interface_tx_bytes": 1049940,
+            "cpu_usage_percent": 22.24912925709546,
+            "memory_usage_percent": 33.44104433438115
+          }
+        }
+      },
+      "14": {
+        "phase": "baseline",
+        "snapshot_number": 14,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 990658,
+            "interface_tx_bytes": 896060,
+            "cpu_usage_percent": 22.66257540174486,
+            "memory_usage_percent": 54.23141298093334
+          },
+          "R2": {
+            "interface_rx_bytes": 939206,
+            "interface_tx_bytes": 849670,
+            "cpu_usage_percent": 27.641581700913996,
+            "memory_usage_percent": 29.73072277169139
+          },
+          "APP1": {
+            "interface_rx_bytes": 1046972,
+            "interface_tx_bytes": 958310,
+            "cpu_usage_percent": 18.039178009606278,
+            "memory_usage_percent": 39.45694889453328
+          },
+          "APP2": {
+            "interface_rx_bytes": 949911,
+            "interface_tx_bytes": 990550,
+            "cpu_usage_percent": 18.0594709981353,
+            "memory_usage_percent": 56.075758045542955
+          },
+          "APP3": {
+            "interface_rx_bytes": 1150642,
+            "interface_tx_bytes": 874378,
+            "cpu_usage_percent": 21.06744016050603,
+            "memory_usage_percent": 44.22560188085682
+          }
+        }
+      },
+      "15": {
+        "phase": "baseline",
+        "snapshot_number": 15,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 894660,
+            "interface_tx_bytes": 958237,
+            "cpu_usage_percent": 15.98718206777474,
+            "memory_usage_percent": 22.955990045079183
+          },
+          "R2": {
+            "interface_rx_bytes": 891723,
+            "interface_tx_bytes": 965116,
+            "cpu_usage_percent": 22.440581843832838,
+            "memory_usage_percent": 39.34160513765851
+          },
+          "APP1": {
+            "interface_rx_bytes": 1062297,
+            "interface_tx_bytes": 895802,
+            "cpu_usage_percent": 20.616578218884747,
+            "memory_usage_percent": 40.48899768513997
+          },
+          "APP2": {
+            "interface_rx_bytes": 790443,
+            "interface_tx_bytes": 1099015,
+            "cpu_usage_percent": 17.603444052618936,
+            "memory_usage_percent": 42.86345391884549
+          },
+          "APP3": {
+            "interface_rx_bytes": 991477,
+            "interface_tx_bytes": 1061665,
+            "cpu_usage_percent": 27.536889724922617,
+            "memory_usage_percent": 48.157836776629665
+          }
+        }
+      },
+      "16": {
+        "phase": "baseline",
+        "snapshot_number": 16,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 1055878,
+            "interface_tx_bytes": 1038667,
+            "cpu_usage_percent": 22.48163446442599,
+            "memory_usage_percent": 60.27323597491765
+          },
+          "R2": {
+            "interface_rx_bytes": 889769,
+            "interface_tx_bytes": 1115928,
+            "cpu_usage_percent": 23.685920253438685,
+            "memory_usage_percent": 46.54091339832374
+          },
+          "APP1": {
+            "interface_rx_bytes": 980997,
+            "interface_tx_bytes": 828575,
+            "cpu_usage_percent": 21.75528017684924,
+            "memory_usage_percent": 55.95632486809217
+          },
+          "APP2": {
+            "interface_rx_bytes": 1045816,
+            "interface_tx_bytes": 943684,
+            "cpu_usage_percent": 21.475370314583973,
+            "memory_usage_percent": 35.123187168380625
+          },
+          "APP3": {
+            "interface_rx_bytes": 1076079,
+            "interface_tx_bytes": 1008529,
+            "cpu_usage_percent": 26.304635339552554,
+            "memory_usage_percent": 53.548210969235214
+          }
+        }
+      },
+      "17": {
+        "phase": "baseline",
+        "snapshot_number": 17,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 1169263,
+            "interface_tx_bytes": 1091287,
+            "cpu_usage_percent": 26.15140922367336,
+            "memory_usage_percent": 42.60494196276046
+          },
+          "R2": {
+            "interface_rx_bytes": 1029059,
+            "interface_tx_bytes": 1077893,
+            "cpu_usage_percent": 23.059648896541656,
+            "memory_usage_percent": 42.02293264601922
+          },
+          "APP1": {
+            "interface_rx_bytes": 771884,
+            "interface_tx_bytes": 986138,
+            "cpu_usage_percent": 13.62987796703021,
+            "memory_usage_percent": 39.11180214362289
+          },
+          "APP2": {
+            "interface_rx_bytes": 1047482,
+            "interface_tx_bytes": 1105352,
+            "cpu_usage_percent": 19.090451877751082,
+            "memory_usage_percent": 17.509860967308928
+          },
+          "APP3": {
+            "interface_rx_bytes": 1130461,
+            "interface_tx_bytes": 1095780,
+            "cpu_usage_percent": 22.655333665329774,
+            "memory_usage_percent": 45.867716976652524
+          }
+        }
+      }
+    },
+    "faulty": {
+      "0": {
+        "phase": "faulty",
+        "snapshot_number": 0,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 1092732,
+            "interface_tx_bytes": 1034717,
+            "cpu_usage_percent": 19.492249954225983,
+            "memory_usage_percent": 50.95290044446706
+          },
+          "R2": {
+            "interface_rx_bytes": 990523,
+            "interface_tx_bytes": 1111473,
+            "cpu_usage_percent": 16.042546630741107,
+            "memory_usage_percent": 51.2378699750557
+          },
+          "APP1": {
+            "interface_rx_bytes": 982390,
+            "interface_tx_bytes": 892025,
+            "cpu_usage_percent": 19.83532941304451,
+            "memory_usage_percent": 36.603105867183416
+          },
+          "APP2": {
+            "interface_rx_bytes": 864600,
+            "interface_tx_bytes": 917681,
+            "cpu_usage_percent": 22.111012483886874,
+            "memory_usage_percent": 45.81202372200137
+          },
+          "APP3": {
+            "interface_rx_bytes": 1024217,
+            "interface_tx_bytes": 1082581,
+            "cpu_usage_percent": 20.712181380740926,
+            "memory_usage_percent": 13.889882352930321
+          }
+        }
+      },
+      "1": {
+        "phase": "faulty",
+        "snapshot_number": 1,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 973925,
+            "interface_tx_bytes": 994788,
+            "cpu_usage_percent": 26.822231685471856,
+            "memory_usage_percent": 39.74729491606376
+          },
+          "R2": {
+            "interface_rx_bytes": 852594,
+            "interface_tx_bytes": 852993,
+            "cpu_usage_percent": 17.789538306396583,
+            "memory_usage_percent": 37.75500442974175
+          },
+          "APP1": {
+            "interface_rx_bytes": 968839,
+            "interface_tx_bytes": 867971,
+            "cpu_usage_percent": 19.788091594506202,
+            "memory_usage_percent": 45.33050268775655
+          },
+          "APP2": {
+            "interface_rx_bytes": 993490,
+            "interface_tx_bytes": 830571,
+            "cpu_usage_percent": 13.234938677438556,
+            "memory_usage_percent": 23.057304733668815
+          },
+          "APP3": {
+            "interface_rx_bytes": 827596,
+            "interface_tx_bytes": 916669,
+            "cpu_usage_percent": 19.33120547251175,
+            "memory_usage_percent": 35.19502164912909
+          }
+        }
+      },
+      "2": {
+        "phase": "faulty",
+        "snapshot_number": 2,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 961742,
+            "interface_tx_bytes": 1141840,
+            "cpu_usage_percent": 19.79865639732545,
+            "memory_usage_percent": 47.6442314342554
+          },
+          "R2": {
+            "interface_rx_bytes": 878144,
+            "interface_tx_bytes": 1163645,
+            "cpu_usage_percent": 18.01994496153509,
+            "memory_usage_percent": 59.14016981208271
+          },
+          "APP1": {
+            "interface_rx_bytes": 934927,
+            "interface_tx_bytes": 1088153,
+            "cpu_usage_percent": 21.225276355666995,
+            "memory_usage_percent": 39.69914770154477
+          },
+          "APP2": {
+            "interface_rx_bytes": 923451,
+            "interface_tx_bytes": 1058008,
+            "cpu_usage_percent": 20.51525395313698,
+            "memory_usage_percent": 34.84693697911546
+          },
+          "APP3": {
+            "interface_rx_bytes": 1035662,
+            "interface_tx_bytes": 1060669,
+            "cpu_usage_percent": 17.70688283900683,
+            "memory_usage_percent": 30.43860495354106
+          }
+        }
+      },
+      "3": {
+        "phase": "faulty",
+        "snapshot_number": 3,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 927299,
+            "interface_tx_bytes": 1172270,
+            "cpu_usage_percent": 25.15463213778501,
+            "memory_usage_percent": 23.17167558361585
+          },
+          "R2": {
+            "interface_rx_bytes": 1056592,
+            "interface_tx_bytes": 1026757,
+            "cpu_usage_percent": 22.289287572240756,
+            "memory_usage_percent": 45.15711024865834
+          },
+          "APP1": {
+            "interface_rx_bytes": 875212,
+            "interface_tx_bytes": 964849,
+            "cpu_usage_percent": 13.878677324381666,
+            "memory_usage_percent": 26.916963051947796
+          },
+          "APP2": {
+            "interface_rx_bytes": 990127,
+            "interface_tx_bytes": 918849,
+            "cpu_usage_percent": 19.397008611051728,
+            "memory_usage_percent": 10.217103058154862
+          },
+          "APP3": {
+            "interface_rx_bytes": 1064499,
+            "interface_tx_bytes": 890929,
+            "cpu_usage_percent": 15.224282945695949,
+            "memory_usage_percent": 33.18769847015921
+          }
+        }
+      },
+      "4": {
+        "phase": "faulty",
+        "snapshot_number": 4,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 966370,
+            "interface_tx_bytes": 987906,
+            "cpu_usage_percent": 16.393373635916934,
+            "memory_usage_percent": 32.08910505755338
+          },
+          "R2": {
+            "interface_rx_bytes": 1103351,
+            "interface_tx_bytes": 825449,
+            "cpu_usage_percent": 18.965707786478934,
+            "memory_usage_percent": 27.780416909520415
+          },
+          "APP1": {
+            "interface_rx_bytes": 1062710,
+            "interface_tx_bytes": 909399,
+            "cpu_usage_percent": 12.877963028801918,
+            "memory_usage_percent": 53.61542101037561
+          },
+          "APP2": {
+            "interface_rx_bytes": 1172499,
+            "interface_tx_bytes": 905732,
+            "cpu_usage_percent": 24.623195858912645,
+            "memory_usage_percent": 51.61728069868641
+          },
+          "APP3": {
+            "interface_rx_bytes": 1008899,
+            "interface_tx_bytes": 1070850,
+            "cpu_usage_percent": 23.812576167171468,
+            "memory_usage_percent": 45.44361002245883
+          }
+        }
+      },
+      "5": {
+        "phase": "faulty",
+        "snapshot_number": 5,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 1121462,
+            "interface_tx_bytes": 941348,
+            "cpu_usage_percent": 25.611033429568977,
+            "memory_usage_percent": 56.34134714008387
+          },
+          "R2": {
+            "interface_rx_bytes": 837048,
+            "interface_tx_bytes": 855075,
+            "cpu_usage_percent": 16.44918143476221,
+            "memory_usage_percent": 54.022566798236774
+          },
+          "APP1": {
+            "interface_rx_bytes": 1107636,
+            "interface_tx_bytes": 969033,
+            "cpu_usage_percent": 20.536552958528627,
+            "memory_usage_percent": 35.24291460647174
+          },
+          "APP2": {
+            "interface_rx_bytes": 769414,
+            "interface_tx_bytes": 1066487,
+            "cpu_usage_percent": 9.98628281951859,
+            "memory_usage_percent": 50.36194137180999
+          },
+          "APP3": {
+            "interface_rx_bytes": 1163361,
+            "interface_tx_bytes": 1013610,
+            "cpu_usage_percent": 26.50034076520633,
+            "memory_usage_percent": 39.07117287159634
+          }
+        }
+      },
+      "6": {
+        "phase": "faulty",
+        "snapshot_number": 6,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 994000,
+            "interface_tx_bytes": 1096644,
+            "cpu_usage_percent": 22.50001849819445,
+            "memory_usage_percent": 45.850032821632716
+          },
+          "R2": {
+            "interface_rx_bytes": 1081676,
+            "interface_tx_bytes": 876497,
+            "cpu_usage_percent": 22.53526259452692,
+            "memory_usage_percent": 42.93893487479976
+          },
+          "APP1": {
+            "interface_rx_bytes": 1111978,
+            "interface_tx_bytes": 983883,
+            "cpu_usage_percent": 17.064834567127264,
+            "memory_usage_percent": 46.30594939488027
+          },
+          "APP2": {
+            "interface_rx_bytes": 1013300,
+            "interface_tx_bytes": 1141394,
+            "cpu_usage_percent": 15.96308760707187,
+            "memory_usage_percent": 53.52615196350669
+          },
+          "APP3": {
+            "interface_rx_bytes": 948239,
+            "interface_tx_bytes": 982326,
+            "cpu_usage_percent": 16.23162280565011,
+            "memory_usage_percent": 52.34563055294304
+          }
+        }
+      },
+      "7": {
+        "phase": "faulty",
+        "snapshot_number": 7,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 938972,
+            "interface_tx_bytes": 913737,
+            "cpu_usage_percent": 19.441609590248145,
+            "memory_usage_percent": 34.329137188520185
+          },
+          "R2": {
+            "interface_rx_bytes": 1097542,
+            "interface_tx_bytes": 962390,
+            "cpu_usage_percent": 22.918773496990035,
+            "memory_usage_percent": 43.90133169515665
+          },
+          "APP1": {
+            "interface_rx_bytes": 877200,
+            "interface_tx_bytes": 1141131,
+            "cpu_usage_percent": 28.020466459713383,
+            "memory_usage_percent": 30.813078985339576
+          },
+          "APP2": {
+            "interface_rx_bytes": 1025896,
+            "interface_tx_bytes": 941148,
+            "cpu_usage_percent": 16.359540203098273,
+            "memory_usage_percent": 25.867464666218975
+          },
+          "APP3": {
+            "interface_rx_bytes": 1134563,
+            "interface_tx_bytes": 973128,
+            "cpu_usage_percent": 19.00130319098332,
+            "memory_usage_percent": 32.811760946514525
+          }
+        }
+      },
+      "8": {
+        "phase": "faulty",
+        "snapshot_number": 8,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 1156192,
+            "interface_tx_bytes": 979372,
+            "cpu_usage_percent": 6.813012794950835,
+            "memory_usage_percent": 20.54893797006311
+          },
+          "R2": {
+            "interface_rx_bytes": 1026618,
+            "interface_tx_bytes": 941748,
+            "cpu_usage_percent": 18.852462929561955,
+            "memory_usage_percent": 43.59494679206512
+          },
+          "APP1": {
+            "interface_rx_bytes": 1019790,
+            "interface_tx_bytes": 841418,
+            "cpu_usage_percent": 27.276543875487825,
+            "memory_usage_percent": 37.57143039100254
+          },
+          "APP2": {
+            "interface_rx_bytes": 1081015,
+            "interface_tx_bytes": 956777,
+            "cpu_usage_percent": 22.760643562867443,
+            "memory_usage_percent": 48.9126048076443
+          },
+          "APP3": {
+            "interface_rx_bytes": 990622,
+            "interface_tx_bytes": 1030598,
+            "cpu_usage_percent": 13.235693910384342,
+            "memory_usage_percent": 37.48103315987944
+          }
+        }
+      },
+      "9": {
+        "phase": "faulty",
+        "snapshot_number": 9,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 1192190,
+            "interface_tx_bytes": 835090,
+            "cpu_usage_percent": 23.444742118248204,
+            "memory_usage_percent": 25.471512798263372
+          },
+          "R2": {
+            "interface_rx_bytes": 1012917,
+            "interface_tx_bytes": 1022350,
+            "cpu_usage_percent": 25.437897573973075,
+            "memory_usage_percent": 36.060154498503934
+          },
+          "APP1": {
+            "interface_rx_bytes": 1085548,
+            "interface_tx_bytes": 913927,
+            "cpu_usage_percent": 25.525741070227294,
+            "memory_usage_percent": 38.09018019907119
+          },
+          "APP2": {
+            "interface_rx_bytes": 1049265,
+            "interface_tx_bytes": 1131198,
+            "cpu_usage_percent": 19.813636329738515,
+            "memory_usage_percent": 43.990495012810655
+          },
+          "APP3": {
+            "interface_rx_bytes": 1012924,
+            "interface_tx_bytes": 1180235,
+            "cpu_usage_percent": 26.6359209522018,
+            "memory_usage_percent": 28.123423412270633
+          }
+        }
+      },
+      "10": {
+        "phase": "faulty",
+        "snapshot_number": 10,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 1125164,
+            "interface_tx_bytes": 1029604,
+            "cpu_usage_percent": 17.404587659715027,
+            "memory_usage_percent": 27.08361461619071
+          },
+          "R2": {
+            "interface_rx_bytes": 949982,
+            "interface_tx_bytes": 916665,
+            "cpu_usage_percent": 19.731767963251166,
+            "memory_usage_percent": 43.643405895996175
+          },
+          "APP1": {
+            "interface_rx_bytes": 951096,
+            "interface_tx_bytes": 923233,
+            "cpu_usage_percent": 15.406870427043437,
+            "memory_usage_percent": 54.077686673102136
+          },
+          "APP2": {
+            "interface_rx_bytes": 1091647,
+            "interface_tx_bytes": 806358,
+            "cpu_usage_percent": 13.492691952556068,
+            "memory_usage_percent": 42.01913707913681
+          },
+          "APP3": {
+            "interface_rx_bytes": 969531,
+            "interface_tx_bytes": 1158676,
+            "cpu_usage_percent": 21.33944246467274,
+            "memory_usage_percent": 36.843468856150714
+          }
+        }
+      },
+      "11": {
+        "phase": "faulty",
+        "snapshot_number": 11,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 619459,
+            "interface_tx_bytes": 1052225,
+            "cpu_usage_percent": 23.028433761449698,
+            "memory_usage_percent": 51.23699736220831
+          },
+          "R2": {
+            "interface_rx_bytes": 807310,
+            "interface_tx_bytes": 1000026,
+            "cpu_usage_percent": 14.88352464596101,
+            "memory_usage_percent": 45.69815124506594
+          },
+          "APP1": {
+            "interface_rx_bytes": 946995,
+            "interface_tx_bytes": 880895,
+            "cpu_usage_percent": 12.021018871999928,
+            "memory_usage_percent": 25.23913595455144
+          },
+          "APP2": {
+            "interface_rx_bytes": 943829,
+            "interface_tx_bytes": 810656,
+            "cpu_usage_percent": 23.902697186211395,
+            "memory_usage_percent": 40.940111948587585
+          },
+          "APP3": {
+            "interface_rx_bytes": 936962,
+            "interface_tx_bytes": 1111804,
+            "cpu_usage_percent": 21.10172022678588,
+            "memory_usage_percent": 54.89638222508284
+          }
+        }
+      },
+      "12": {
+        "phase": "faulty",
+        "snapshot_number": 12,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 1154698,
+            "interface_tx_bytes": 995769,
+            "cpu_usage_percent": 22.536608362123214,
+            "memory_usage_percent": 38.62542419905531
+          },
+          "R2": {
+            "interface_rx_bytes": 990956,
+            "interface_tx_bytes": 845604,
+            "cpu_usage_percent": 22.583435245189868,
+            "memory_usage_percent": 55.24181725314425
+          },
+          "APP1": {
+            "interface_rx_bytes": 1020854,
+            "interface_tx_bytes": 1051972,
+            "cpu_usage_percent": 13.649751247707089,
+            "memory_usage_percent": 32.51294433133185
+          },
+          "APP2": {
+            "interface_rx_bytes": 954995,
+            "interface_tx_bytes": 1139035,
+            "cpu_usage_percent": 24.34196740515078,
+            "memory_usage_percent": 35.52567882053728
+          },
+          "APP3": {
+            "interface_rx_bytes": 1139176,
+            "interface_tx_bytes": 830692,
+            "cpu_usage_percent": 23.00233520866836,
+            "memory_usage_percent": 52.97249421351319
+          }
+        }
+      },
+      "13": {
+        "phase": "faulty",
+        "snapshot_number": 13,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 993422,
+            "interface_tx_bytes": 1123538,
+            "cpu_usage_percent": 18.17581933752724,
+            "memory_usage_percent": 27.00941090753095
+          },
+          "R2": {
+            "interface_rx_bytes": 1153233,
+            "interface_tx_bytes": 984450,
+            "cpu_usage_percent": 18.28878889982462,
+            "memory_usage_percent": 41.75798345156034
+          },
+          "APP1": {
+            "interface_rx_bytes": 983676,
+            "interface_tx_bytes": 890679,
+            "cpu_usage_percent": 26.001317089654073,
+            "memory_usage_percent": 53.67415334793212
+          },
+          "APP2": {
+            "interface_rx_bytes": 889156,
+            "interface_tx_bytes": 981184,
+            "cpu_usage_percent": 16.82140712068542,
+            "memory_usage_percent": 50.20562212548481
+          },
+          "APP3": {
+            "interface_rx_bytes": 1102191,
+            "interface_tx_bytes": 953318,
+            "cpu_usage_percent": 9.570029247399578,
+            "memory_usage_percent": 69.19226821616272
+          }
+        }
+      },
+      "14": {
+        "phase": "faulty",
+        "snapshot_number": 14,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 1123391,
+            "interface_tx_bytes": 1015577,
+            "cpu_usage_percent": 27.402839542965694,
+            "memory_usage_percent": 13.483781403146423
+          },
+          "R2": {
+            "interface_rx_bytes": 945948,
+            "interface_tx_bytes": 859717,
+            "cpu_usage_percent": 20.339630339075143,
+            "memory_usage_percent": 37.94504571279894
+          },
+          "APP1": {
+            "interface_rx_bytes": 1125890,
+            "interface_tx_bytes": 975940,
+            "cpu_usage_percent": 23.045806494897864,
+            "memory_usage_percent": 43.09027150113968
+          },
+          "APP2": {
+            "interface_rx_bytes": 1011507,
+            "interface_tx_bytes": 943118,
+            "cpu_usage_percent": 23.837883744435334,
+            "memory_usage_percent": 49.31740998831806
+          },
+          "APP3": {
+            "interface_rx_bytes": 1009558,
+            "interface_tx_bytes": 971736,
+            "cpu_usage_percent": 25.957018555141858,
+            "memory_usage_percent": 39.380686460559204
+          }
+        }
+      },
+      "15": {
+        "phase": "faulty",
+        "snapshot_number": 15,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 960869,
+            "interface_tx_bytes": 1119148,
+            "cpu_usage_percent": 28.6507117335923,
+            "memory_usage_percent": 34.526386849801554
+          },
+          "R2": {
+            "interface_rx_bytes": 992741,
+            "interface_tx_bytes": 1064052,
+            "cpu_usage_percent": 16.927056508679172,
+            "memory_usage_percent": 38.914556147145
+          },
+          "APP1": {
+            "interface_rx_bytes": 839506,
+            "interface_tx_bytes": 1006352,
+            "cpu_usage_percent": 25.087943455866164,
+            "memory_usage_percent": 24.72072781172088
+          },
+          "APP2": {
+            "interface_rx_bytes": 1079763,
+            "interface_tx_bytes": 914136,
+            "cpu_usage_percent": 7.7655058377212605,
+            "memory_usage_percent": 56.21761971346196
+          },
+          "APP3": {
+            "interface_rx_bytes": 946995,
+            "interface_tx_bytes": 1000498,
+            "cpu_usage_percent": 15.777459122663407,
+            "memory_usage_percent": 28.217032064205448
+          }
+        }
+      },
+      "16": {
+        "phase": "faulty",
+        "snapshot_number": 16,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 966977,
+            "interface_tx_bytes": 967965,
+            "cpu_usage_percent": 9.002527240911316,
+            "memory_usage_percent": 47.40152985128532
+          },
+          "R2": {
+            "interface_rx_bytes": 1195480,
+            "interface_tx_bytes": 1034274,
+            "cpu_usage_percent": 31.5393412449903,
+            "memory_usage_percent": 63.78955224759744
+          },
+          "APP1": {
+            "interface_rx_bytes": 950080,
+            "interface_tx_bytes": 1135075,
+            "cpu_usage_percent": 23.32921305414164,
+            "memory_usage_percent": 31.322342667955354
+          },
+          "APP2": {
+            "interface_rx_bytes": 1200145,
+            "interface_tx_bytes": 1033412,
+            "cpu_usage_percent": 24.712680554579745,
+            "memory_usage_percent": 44.61499614521115
+          },
+          "APP3": {
+            "interface_rx_bytes": 854885,
+            "interface_tx_bytes": 1043480,
+            "cpu_usage_percent": 20.673733898637977,
+            "memory_usage_percent": 32.8009968010762
+          }
+        }
+      },
+      "17": {
+        "phase": "faulty",
+        "snapshot_number": 17,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 919379,
+            "interface_tx_bytes": 734216,
+            "cpu_usage_percent": 17.316393846439784,
+            "memory_usage_percent": 42.286250935099346
+          },
+          "R2": {
+            "interface_rx_bytes": 960039,
+            "interface_tx_bytes": 917648,
+            "cpu_usage_percent": 13.33122442298837,
+            "memory_usage_percent": 17.890841734016295
+          },
+          "APP1": {
+            "interface_rx_bytes": 957681,
+            "interface_tx_bytes": 1062447,
+            "cpu_usage_percent": 16.286629392955515,
+            "memory_usage_percent": 49.72520237202758
+          },
+          "APP2": {
+            "interface_rx_bytes": 1012206,
+            "interface_tx_bytes": 869195,
+            "cpu_usage_percent": 13.73724929893698,
+            "memory_usage_percent": 43.56847290600382
+          },
+          "APP3": {
+            "interface_rx_bytes": 973122,
+            "interface_tx_bytes": 909379,
+            "cpu_usage_percent": 19.148359281999987,
+            "memory_usage_percent": 36.1784224592897
+          }
+        }
+      }
+    },
+    "recovery": {
+      "0": {
+        "phase": "recovery",
+        "snapshot_number": 0,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 887806,
+            "interface_tx_bytes": 983149,
+            "cpu_usage_percent": 34.078473919602004,
+            "memory_usage_percent": 24.171341847531664
+          },
+          "R2": {
+            "interface_rx_bytes": 1148388,
+            "interface_tx_bytes": 997305,
+            "cpu_usage_percent": 16.97212994276167,
+            "memory_usage_percent": 66.82433861138381
+          },
+          "APP1": {
+            "interface_rx_bytes": 964806,
+            "interface_tx_bytes": 1209850,
+            "cpu_usage_percent": 19.98385482191581,
+            "memory_usage_percent": 35.307698239668554
+          },
+          "APP2": {
+            "interface_rx_bytes": 926286,
+            "interface_tx_bytes": 874219,
+            "cpu_usage_percent": 22.88424158398177,
+            "memory_usage_percent": 40.02845552260244
+          },
+          "APP3": {
+            "interface_rx_bytes": 919096,
+            "interface_tx_bytes": 921451,
+            "cpu_usage_percent": 16.983443124003983,
+            "memory_usage_percent": 23.652492619654442
+          }
+        }
+      },
+      "1": {
+        "phase": "recovery",
+        "snapshot_number": 1,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 1117016,
+            "interface_tx_bytes": 1185228,
+            "cpu_usage_percent": 15.686196795898226,
+            "memory_usage_percent": 56.213387157360216
+          },
+          "R2": {
+            "interface_rx_bytes": 885410,
+            "interface_tx_bytes": 857973,
+            "cpu_usage_percent": 25.09724894664284,
+            "memory_usage_percent": 46.52187352869842
+          },
+          "APP1": {
+            "interface_rx_bytes": 1043741,
+            "interface_tx_bytes": 1034452,
+            "cpu_usage_percent": 16.355770312915862,
+            "memory_usage_percent": 38.42949382036842
+          },
+          "APP2": {
+            "interface_rx_bytes": 1050387,
+            "interface_tx_bytes": 1059028,
+            "cpu_usage_percent": 20.05054330725177,
+            "memory_usage_percent": 21.6590622841875
+          },
+          "APP3": {
+            "interface_rx_bytes": 1052553,
+            "interface_tx_bytes": 1059047,
+            "cpu_usage_percent": 16.825690733778725,
+            "memory_usage_percent": 31.590504426170845
+          }
+        }
+      },
+      "2": {
+        "phase": "recovery",
+        "snapshot_number": 2,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 1054340,
+            "interface_tx_bytes": 1084174,
+            "cpu_usage_percent": 21.90907014598026,
+            "memory_usage_percent": 55.60893351757166
+          },
+          "R2": {
+            "interface_rx_bytes": 1033547,
+            "interface_tx_bytes": 1009749,
+            "cpu_usage_percent": 24.31663002530266,
+            "memory_usage_percent": 36.18891769742885
+          },
+          "APP1": {
+            "interface_rx_bytes": 1058254,
+            "interface_tx_bytes": 884469,
+            "cpu_usage_percent": 19.62981444330514,
+            "memory_usage_percent": 42.89551256814912
+          },
+          "APP2": {
+            "interface_rx_bytes": 1010711,
+            "interface_tx_bytes": 770314,
+            "cpu_usage_percent": 17.347536317174068,
+            "memory_usage_percent": 51.467146524503725
+          },
+          "APP3": {
+            "interface_rx_bytes": 1041445,
+            "interface_tx_bytes": 883012,
+            "cpu_usage_percent": 21.695508536372625,
+            "memory_usage_percent": 59.16235699279373
+          }
+        }
+      },
+      "3": {
+        "phase": "recovery",
+        "snapshot_number": 3,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 797700,
+            "interface_tx_bytes": 905712,
+            "cpu_usage_percent": 21.80086007430068,
+            "memory_usage_percent": 48.11153378766855
+          },
+          "R2": {
+            "interface_rx_bytes": 1043107,
+            "interface_tx_bytes": 957194,
+            "cpu_usage_percent": 22.320980573182176,
+            "memory_usage_percent": 49.629725854048466
+          },
+          "APP1": {
+            "interface_rx_bytes": 858572,
+            "interface_tx_bytes": 919613,
+            "cpu_usage_percent": 13.138428239800099,
+            "memory_usage_percent": 32.512358950025586
+          },
+          "APP2": {
+            "interface_rx_bytes": 928502,
+            "interface_tx_bytes": 984598,
+            "cpu_usage_percent": 16.29232665045458,
+            "memory_usage_percent": 54.18669402687604
+          },
+          "APP3": {
+            "interface_rx_bytes": 1006276,
+            "interface_tx_bytes": 1210195,
+            "cpu_usage_percent": 17.103601151892796,
+            "memory_usage_percent": 27.902200142167615
+          }
+        }
+      },
+      "4": {
+        "phase": "recovery",
+        "snapshot_number": 4,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 882903,
+            "interface_tx_bytes": 1029003,
+            "cpu_usage_percent": 9.492581254154482,
+            "memory_usage_percent": 35.33079089929243
+          },
+          "R2": {
+            "interface_rx_bytes": 993969,
+            "interface_tx_bytes": 1081403,
+            "cpu_usage_percent": 10.377321291276466,
+            "memory_usage_percent": 33.38624353268169
+          },
+          "APP1": {
+            "interface_rx_bytes": 964718,
+            "interface_tx_bytes": 1125204,
+            "cpu_usage_percent": 21.217982173093198,
+            "memory_usage_percent": 54.41539279355659
+          },
+          "APP2": {
+            "interface_rx_bytes": 1061391,
+            "interface_tx_bytes": 947851,
+            "cpu_usage_percent": 13.772604101552842,
+            "memory_usage_percent": 34.13275462266075
+          },
+          "APP3": {
+            "interface_rx_bytes": 976957,
+            "interface_tx_bytes": 1030332,
+            "cpu_usage_percent": 22.281459626873243,
+            "memory_usage_percent": 21.411131397453456
+          }
+        }
+      },
+      "5": {
+        "phase": "recovery",
+        "snapshot_number": 5,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 1090313,
+            "interface_tx_bytes": 1027658,
+            "cpu_usage_percent": 24.082249788116425,
+            "memory_usage_percent": 47.31254638936496
+          },
+          "R2": {
+            "interface_rx_bytes": 1111911,
+            "interface_tx_bytes": 993448,
+            "cpu_usage_percent": 21.93586340905976,
+            "memory_usage_percent": 22.69500388512915
+          },
+          "APP1": {
+            "interface_rx_bytes": 966536,
+            "interface_tx_bytes": 1059435,
+            "cpu_usage_percent": 18.90924769947951,
+            "memory_usage_percent": 32.17441500338885
+          },
+          "APP2": {
+            "interface_rx_bytes": 998104,
+            "interface_tx_bytes": 1220331,
+            "cpu_usage_percent": 21.4531851782932,
+            "memory_usage_percent": 41.280124657004166
+          },
+          "APP3": {
+            "interface_rx_bytes": 1060890,
+            "interface_tx_bytes": 854031,
+            "cpu_usage_percent": 15.141026892395313,
+            "memory_usage_percent": 46.288714344071835
+          }
+        }
+      },
+      "6": {
+        "phase": "recovery",
+        "snapshot_number": 6,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 933748,
+            "interface_tx_bytes": 905798,
+            "cpu_usage_percent": 13.045656093195047,
+            "memory_usage_percent": 43.7841844924769
+          },
+          "R2": {
+            "interface_rx_bytes": 962999,
+            "interface_tx_bytes": 790586,
+            "cpu_usage_percent": 27.314186563012107,
+            "memory_usage_percent": 39.277868093984374
+          },
+          "APP1": {
+            "interface_rx_bytes": 829057,
+            "interface_tx_bytes": 879694,
+            "cpu_usage_percent": 21.958137029433153,
+            "memory_usage_percent": 48.37459188483802
+          },
+          "APP2": {
+            "interface_rx_bytes": 979144,
+            "interface_tx_bytes": 983823,
+            "cpu_usage_percent": 21.157056763724402,
+            "memory_usage_percent": 29.551415702259227
+          },
+          "APP3": {
+            "interface_rx_bytes": 1010632,
+            "interface_tx_bytes": 1096437,
+            "cpu_usage_percent": 22.308455053316347,
+            "memory_usage_percent": 24.63767601306381
+          }
+        }
+      },
+      "7": {
+        "phase": "recovery",
+        "snapshot_number": 7,
+        "timestamp": "2026-12-30T15:18:17.811836",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 1155051,
+            "interface_tx_bytes": 1148432,
+            "cpu_usage_percent": 25.218985214808693,
+            "memory_usage_percent": 41.300771643958726
+          },
+          "R2": {
+            "interface_rx_bytes": 845674,
+            "interface_tx_bytes": 923135,
+            "cpu_usage_percent": 14.035537269294124,
+            "memory_usage_percent": 30.695555685689097
+          },
+          "APP1": {
+            "interface_rx_bytes": 1057526,
+            "interface_tx_bytes": 821335,
+            "cpu_usage_percent": 19.091215760754437,
+            "memory_usage_percent": 52.5347737479518
+          },
+          "APP2": {
+            "interface_rx_bytes": 899616,
+            "interface_tx_bytes": 984047,
+            "cpu_usage_percent": 16.26529353824849,
+            "memory_usage_percent": 38.29136005014963
+          },
+          "APP3": {
+            "interface_rx_bytes": 1129664,
+            "interface_tx_bytes": 868851,
+            "cpu_usage_percent": 15.165561620385574,
+            "memory_usage_percent": 24.88044245164934
+          }
+        }
+      },
+      "8": {
+        "phase": "recovery",
+        "snapshot_number": 8,
+        "timestamp": "2026-12-30T15:18:17.812839",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 1066018,
+            "interface_tx_bytes": 969354,
+            "cpu_usage_percent": 19.920801792584747,
+            "memory_usage_percent": 53.414265899751996
+          },
+          "R2": {
+            "interface_rx_bytes": 962879,
+            "interface_tx_bytes": 1123459,
+            "cpu_usage_percent": 18.227852948993174,
+            "memory_usage_percent": 38.79315291505803
+          },
+          "APP1": {
+            "interface_rx_bytes": 995627,
+            "interface_tx_bytes": 1009088,
+            "cpu_usage_percent": 11.567991007385622,
+            "memory_usage_percent": 41.14738615610114
+          },
+          "APP2": {
+            "interface_rx_bytes": 1087226,
+            "interface_tx_bytes": 898387,
+            "cpu_usage_percent": 16.821928524401873,
+            "memory_usage_percent": 38.84676525638556
+          },
+          "APP3": {
+            "interface_rx_bytes": 932361,
+            "interface_tx_bytes": 776446,
+            "cpu_usage_percent": 14.969665341004763,
+            "memory_usage_percent": 39.72431578116375
+          }
+        }
+      },
+      "9": {
+        "phase": "recovery",
+        "snapshot_number": 9,
+        "timestamp": "2026-12-30T15:18:17.812839",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 907409,
+            "interface_tx_bytes": 1096130,
+            "cpu_usage_percent": 14.296901705990152,
+            "memory_usage_percent": 36.76576607324042
+          },
+          "R2": {
+            "interface_rx_bytes": 911961,
+            "interface_tx_bytes": 1070189,
+            "cpu_usage_percent": 23.189424298654757,
+            "memory_usage_percent": 41.780516742063085
+          },
+          "APP1": {
+            "interface_rx_bytes": 1094909,
+            "interface_tx_bytes": 1003446,
+            "cpu_usage_percent": 17.39211919923069,
+            "memory_usage_percent": 54.5682688900352
+          },
+          "APP2": {
+            "interface_rx_bytes": 787203,
+            "interface_tx_bytes": 948888,
+            "cpu_usage_percent": 24.78554722485926,
+            "memory_usage_percent": 41.67328187015194
+          },
+          "APP3": {
+            "interface_rx_bytes": 952686,
+            "interface_tx_bytes": 1035567,
+            "cpu_usage_percent": 21.473682303148298,
+            "memory_usage_percent": 42.11503833957386
+          }
+        }
+      },
+      "10": {
+        "phase": "recovery",
+        "snapshot_number": 10,
+        "timestamp": "2026-12-30T15:18:17.812839",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 1002603,
+            "interface_tx_bytes": 1162630,
+            "cpu_usage_percent": 14.004780279735607,
+            "memory_usage_percent": 40.91018194117259
+          },
+          "R2": {
+            "interface_rx_bytes": 1038980,
+            "interface_tx_bytes": 921819,
+            "cpu_usage_percent": 20.95336011475741,
+            "memory_usage_percent": 46.52160280008262
+          },
+          "APP1": {
+            "interface_rx_bytes": 1289067,
+            "interface_tx_bytes": 1048881,
+            "cpu_usage_percent": 22.79579678146389,
+            "memory_usage_percent": 43.51117469992959
+          },
+          "APP2": {
+            "interface_rx_bytes": 953315,
+            "interface_tx_bytes": 1133985,
+            "cpu_usage_percent": 28.861078450577068,
+            "memory_usage_percent": 44.61327450382673
+          },
+          "APP3": {
+            "interface_rx_bytes": 1054382,
+            "interface_tx_bytes": 1127466,
+            "cpu_usage_percent": 15.40121904738563,
+            "memory_usage_percent": 44.73418610674581
+          }
+        }
+      },
+      "11": {
+        "phase": "recovery",
+        "snapshot_number": 11,
+        "timestamp": "2026-12-30T15:18:17.812839",
+        "nodes": {
+          "R1": {
+            "interface_rx_bytes": 1093021,
+            "interface_tx_bytes": 1042036,
+            "cpu_usage_percent": 8.578669460420365,
+            "memory_usage_percent": 56.41650774532303
+          },
+          "R2": {
+            "interface_rx_bytes": 787894,
+            "interface_tx_bytes": 1060222,
+            "cpu_usage_percent": 21.887574173607725,
+            "memory_usage_percent": 26.349348852660064
+          },
+          "APP1": {
+            "interface_rx_bytes": 959022,
+            "interface_tx_bytes": 1094961,
+            "cpu_usage_percent": 21.140808544161473,
+            "memory_usage_percent": 36.953001461720284
+          },
+          "APP2": {
+            "interface_rx_bytes": 868199,
+            "interface_tx_bytes": 1175422,
+            "cpu_usage_percent": 17.785858923429846,
+            "memory_usage_percent": 42.7476677518613
+          },
+          "APP3": {
+            "interface_rx_bytes": 1056666,
+            "interface_tx_bytes": 729057,
+            "cpu_usage_percent": 21.88419047603327,
+            "memory_usage_percent": 42.19442968559183
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "baseline_snapshots": 18,
+    "faulty_snapshots": 18,
+    "recovery_snapshots": 12,
+    "total_snapshots": 48
+  }
+}
