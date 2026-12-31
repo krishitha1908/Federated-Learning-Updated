@@ -502,6 +502,192 @@ def predict_propagation_sequence(
 
 
 # ============================================================================
+# GRU-only detector (no graph — ablation baseline for WS3 [3.1])
+# ============================================================================
+
+class GRUOnlyDetector(nn.Module):
+    """
+    Pure GRU temporal model for per-node fault classification — NO graph structure.
+
+    Treats each node independently: at every time step, the node's raw feature
+    vector is fed directly into a GRU (no message-passing over neighbours).
+    This is the "GRU without graph" ablation baseline required by workstream 3.
+
+    Architecture
+    ------------
+    For T snapshots, each with N nodes and F features:
+
+      1. Linear projection  : (N, F) → (N, hidden_dim)   per time step
+      2. GRU (per node)     : (N, T, hidden_dim) → (N, gru_hidden)
+      3. Classifier         : (N, gru_hidden)   → (N,) fault probability
+
+    Parameters
+    ----------
+    in_features : F — number of raw node features
+    hidden_dim  : projection dimension fed into the GRU
+    gru_hidden  : GRU hidden state size
+    gru_layers  : number of stacked GRU layers
+    dropout     : dropout on projection output
+    """
+
+    def __init__(
+        self,
+        in_features: int,
+        hidden_dim: int = 32,
+        gru_hidden: int = 32,
+        gru_layers: int = 1,
+        dropout: float = 0.2,
+    ):
+        super().__init__()
+        self.projection = nn.Sequential(
+            nn.Linear(in_features, hidden_dim),
+            nn.ReLU(),
+            nn.Dropout(p=dropout),
+        )
+        self.gru = nn.GRU(
+            input_size=hidden_dim,
+            hidden_size=gru_hidden,
+            num_layers=gru_layers,
+            batch_first=True,
+            dropout=dropout if gru_layers > 1 else 0.0,
+        )
+        self.classifier = nn.Linear(gru_hidden, 1)
+        nn.init.xavier_uniform_(self.classifier.weight)
+
+    def forward(
+        self,
+        snapshot_Xs: List[torch.Tensor],       # list of T tensors, each (N, F)
+        snapshot_As: Optional[List[torch.Tensor]] = None,  # ignored — here for API compat
+    ) -> torch.Tensor:
+        """
+        Parameters
+        ----------
+        snapshot_Xs : list of T tensors, each (N, F) — raw node features per time step
+        snapshot_As : ignored (kept for API compatibility with TemporalGNN callers)
+
+        Returns
+        -------
+        probs : (N,) fault probability for each node
+        """
+        # Project each snapshot: (N, F) → (N, hidden_dim)
+        projected = [self.projection(X) for X in snapshot_Xs]  # T × (N, H)
+
+        # Stack to (T, N, H) then transpose to (N, T, H)
+        seq_tensor   = torch.stack(projected, dim=0)   # (T, N, H)
+        node_seq     = seq_tensor.permute(1, 0, 2)     # (N, T, H)
+
+        gru_out, _ = self.gru(node_seq)                # (N, T, gru_hidden)
+        final_h    = gru_out[:, -1, :]                 # (N, gru_hidden)
+
+        logits = self.classifier(final_h).squeeze(-1)  # (N,)
+        return torch.sigmoid(logits)
+
+    def predict_sequence(
+        self,
+        snapshot_As: List[np.ndarray],
+        snapshot_Xs: List[np.ndarray],
+        threshold: float = 0.5,
+    ) -> Tuple[np.ndarray, np.ndarray]:
+        """Numpy-friendly wrapper — mirrors TemporalGNN.predict_sequence()."""
+        Xs = [torch.FloatTensor(x) for x in snapshot_Xs]
+        self.eval()
+        with torch.no_grad():
+            probs = self.forward(Xs).cpu().numpy()
+        preds = (probs >= threshold).astype(int)
+        return probs, preds
+
+    def count_parameters(self) -> int:
+        return sum(p.numel() for p in self.parameters() if p.requires_grad)
+
+
+def train_gru_only(
+    model: GRUOnlyDetector,
+    temporal_samples: List[Dict],
+    epochs: int = 150,
+    lr: float = 1e-3,
+    weight_decay: float = 5e-4,
+    pos_weight: Optional[float] = None,
+    patience: int = 30,
+    verbose: bool = False,
+) -> Dict[str, List[float]]:
+    """
+    Train the GRU-only detector.  Interface identical to train_temporal_gnn().
+    """
+    if not temporal_samples:
+        return {"train_loss": [], "train_acc": []}
+
+    if pos_weight is None:
+        all_y    = np.concatenate([s["y"] for s in temporal_samples])
+        n_pos    = float(all_y.sum())
+        n_neg    = float(len(all_y) - n_pos)
+        pos_weight = n_neg / max(n_pos, 1.0)
+
+    pw        = torch.tensor([pos_weight], dtype=torch.float32)
+    criterion = nn.BCEWithLogitsLoss(pos_weight=pw)
+    optimiser = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
+
+    history: Dict[str, List[float]] = {"train_loss": [], "train_acc": []}
+    best_loss, no_improve = float("inf"), 0
+
+    model.train()
+    for epoch in range(epochs):
+        epoch_loss, epoch_acc, n_samples = 0.0, 0.0, 0
+
+        for sample in temporal_samples:
+            Xs_t = [torch.FloatTensor(x) for x in sample["Xs"]]
+            y_t  = torch.FloatTensor(sample["y"])
+
+            optimiser.zero_grad()
+
+            # Forward — raw logits for BCEWithLogitsLoss
+            projected  = [model.projection(X) for X in Xs_t]
+            seq_tensor = torch.stack(projected, dim=0).permute(1, 0, 2)
+            gru_out, _ = model.gru(seq_tensor)
+            logits     = model.classifier(gru_out[:, -1, :]).squeeze(-1)
+
+            loss = criterion(logits, y_t)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+            optimiser.step()
+
+            with torch.no_grad():
+                probs = torch.sigmoid(logits)
+                acc   = ((probs >= 0.5).float() == y_t).float().mean().item()
+
+            epoch_loss += loss.item()
+            epoch_acc  += acc
+            n_samples  += 1
+
+        avg_loss = epoch_loss / max(n_samples, 1)
+        avg_acc  = epoch_acc  / max(n_samples, 1)
+        history["train_loss"].append(avg_loss)
+        history["train_acc"].append(avg_acc)
+
+        if verbose and (epoch % 20 == 0 or epoch == epochs - 1):
+            log.info("GRU-only Epoch %3d | loss=%.4f | acc=%.4f", epoch, avg_loss, avg_acc)
+
+        if avg_loss < best_loss - 1e-4:
+            best_loss, no_improve = avg_loss, 0
+        else:
+            no_improve += 1
+            if no_improve >= patience:
+                log.info("GRU-only early stopping at epoch %d", epoch)
+                break
+
+    model.eval()
+    return history
+
+
+def evaluate_gru_only(
+    model: GRUOnlyDetector,
+    temporal_samples: List[Dict],
+    threshold: float = 0.5,
+) -> Dict[str, float]:
+    """Evaluate GRU-only model — interface identical to evaluate_temporal_gnn()."""
+    return evaluate_temporal_gnn(model, temporal_samples, threshold)
+
+
+# ============================================================================
 # Main (quick smoke test)
 # ============================================================================
 

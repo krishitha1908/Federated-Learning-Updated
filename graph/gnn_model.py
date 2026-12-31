@@ -448,6 +448,181 @@ def train_gnn(
     return history
 
 
+# ============================================================================
+# Focal loss  [WS3 – 3.4]
+# ============================================================================
+
+def focal_loss(
+    logits: torch.Tensor,
+    targets: torch.Tensor,
+    gamma: float = 2.0,
+    alpha: float = 0.75,
+) -> torch.Tensor:
+    """
+    Binary focal loss for class-imbalanced node classification.
+
+    FL(p_t) = -α_t · (1 - p_t)^γ · log(p_t)
+
+    Parameters
+    ----------
+    logits  : (N,) raw pre-sigmoid logits
+    targets : (N,) binary labels {0.0, 1.0}
+    gamma   : focusing exponent — down-weights well-classified easy examples
+              (2.0 is the standard Lin et al. 2017 default)
+    alpha   : positive-class weight (0.75 → more emphasis on fault nodes)
+
+    Why it matters for WS3 [3.4]
+    -----------------------------
+    Fault nodes are ~3–10 % of the dataset.  Standard BCE, even with
+    pos_weight, still accumulates large gradients from the many easy
+    "true-normal" predictions.  Focal loss multiplies each sample's loss by
+    (1 - p_t)^γ, so confidently-correct normal predictions contribute almost
+    zero gradient, letting the model focus on the rare hard fault cases.
+    """
+    bce = F.binary_cross_entropy_with_logits(logits, targets, reduction="none")
+    p_t     = torch.sigmoid(logits) * targets + (1 - torch.sigmoid(logits)) * (1 - targets)
+    alpha_t = alpha * targets + (1 - alpha) * (1 - targets)
+    return (alpha_t * (1 - p_t) ** gamma * bce).mean()
+
+
+def train_gnn_focal(
+    model: nn.Module,
+    A: np.ndarray,
+    X: np.ndarray,
+    y: np.ndarray,
+    epochs: int = 200,
+    lr: float = 1e-3,
+    weight_decay: float = 5e-4,
+    focal_gamma: float = 2.0,
+    focal_alpha: float = 0.75,
+    patience: int = 30,
+    verbose: bool = False,
+) -> Dict[str, List[float]]:
+    """
+    Train a GCN / GraphSAGE model using **focal loss** instead of weighted BCE.
+
+    Drop-in replacement for ``train_gnn()``.  All other parameters are identical.
+
+    Parameters
+    ----------
+    focal_gamma : γ — focusing exponent (default 2.0)
+    focal_alpha : α — positive class weight (default 0.75)
+
+    Returns
+    -------
+    Dict with keys: train_loss, train_acc  (one value per epoch)
+    """
+    A_t = torch.FloatTensor(A)
+    X_t = torch.FloatTensor(X)
+    y_t = torch.FloatTensor(y)
+
+    optimiser = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
+
+    history: Dict[str, List[float]] = {"train_loss": [], "train_acc": []}
+    best_loss, no_improve = float("inf"), 0
+
+    # Determine layer list regardless of model type
+    if isinstance(model, GCNFaultDetector):
+        layers = model.gcn_layers
+    else:
+        layers = model.sage_layers
+
+    model.train()
+    for epoch in range(epochs):
+        optimiser.zero_grad()
+
+        H = X_t
+        for i, layer in enumerate(layers):
+            H = layer(A_t, H)
+            H = F.relu(H)
+            if i < len(layers) - 1:
+                H = model.dropout(H)
+
+        logits = model.classifier(H).squeeze(-1)
+        loss   = focal_loss(logits, y_t, gamma=focal_gamma, alpha=focal_alpha)
+
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+        optimiser.step()
+
+        with torch.no_grad():
+            probs = torch.sigmoid(logits)
+            acc   = ((probs >= 0.5).float() == y_t).float().mean().item()
+
+        history["train_loss"].append(float(loss.item()))
+        history["train_acc"].append(float(acc))
+
+        if verbose and (epoch % 20 == 0 or epoch == epochs - 1):
+            log.info("Focal Epoch %3d | loss=%.4f | acc=%.4f", epoch, loss.item(), acc)
+
+        if loss.item() < best_loss - 1e-4:
+            best_loss, no_improve = loss.item(), 0
+        else:
+            no_improve += 1
+            if no_improve >= patience:
+                log.info("Focal early stopping at epoch %d (patience=%d)", epoch, patience)
+                break
+
+    model.eval()
+    return history
+
+
+def tune_threshold_on_val(
+    model: nn.Module,
+    val_samples: List[Dict],
+    threshold_range: np.ndarray = None,
+) -> float:
+    """
+    Find the probability threshold that maximises F1 on validation snapshots.
+
+    Searches ``threshold_range`` (default: 0.05 to 0.95 in steps of 0.05).
+    Returns the best threshold as a float.
+
+    Parameters
+    ----------
+    model        : trained GCN / GraphSAGE model
+    val_samples  : list of {"A", "X", "y"} GNN snapshot dicts (validation set)
+    threshold_range : 1-D array of candidate thresholds
+
+    Returns
+    -------
+    best_threshold : float in (0, 1)
+    """
+    if threshold_range is None:
+        threshold_range = np.arange(0.05, 0.96, 0.05)
+
+    if not val_samples:
+        log.warning("tune_threshold_on_val: no validation samples — returning 0.5")
+        return 0.5
+
+    # Collect all probabilities and labels across validation snapshots
+    model.eval()
+    all_probs, all_labels = [], []
+    for s in val_samples:
+        probs = model.predict_proba(s["A"], s["X"])
+        all_probs.extend(probs.tolist())
+        all_labels.extend(s["y"].astype(int).tolist())
+
+    all_probs  = np.array(all_probs)
+    all_labels = np.array(all_labels)
+
+    best_t, best_f1 = 0.5, -1.0
+    for t in threshold_range:
+        preds = (all_probs >= t).astype(int)
+        tp = int(((preds == 1) & (all_labels == 1)).sum())
+        fp = int(((preds == 1) & (all_labels == 0)).sum())
+        fn = int(((preds == 0) & (all_labels == 1)).sum())
+        prec = tp / max(tp + fp, 1)
+        rec  = tp / max(tp + fn, 1)
+        f1   = 2 * prec * rec / max(prec + rec, 1e-8)
+        if f1 > best_f1:
+            best_f1 = f1
+            best_t  = float(t)
+
+    log.info("Threshold tuned: t=%.2f → val F1=%.4f", best_t, best_f1)
+    return best_t
+
+
 def evaluate_gnn(
     model: nn.Module,
     A: np.ndarray,

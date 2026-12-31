@@ -1,0 +1,146 @@
+{
+  "workstream": "WS3_task3.1",
+  "timestamp": "2026-12-31T12:23:17.864923",
+  "split_meta": {
+    "scenarios_total": 6,
+    "gnn_snapshots": {
+      "train": 27,
+      "val": 21,
+      "test": 10
+    },
+    "temporal_windows": {
+      "train": 18,
+      "val": 13,
+      "test": 6
+    },
+    "tabular_samples": {
+      "train": 27,
+      "val": 21,
+      "test": 10
+    },
+    "feature_dim": 12,
+    "n_nodes": 6,
+    "train_scenarios": [
+      "packet_loss_10",
+      "packet_loss_30",
+      "recovery"
+    ],
+    "val_scenarios": [
+      "latency_50ms",
+      "normal"
+    ],
+    "test_scenarios": [
+      "packet_loss_50"
+    ]
+  },
+  "models": [
+    {
+      "name": "Z-score Threshold",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "support_positive": 10,
+        "support_total": 10,
+        "pr_auc": 1.0,
+        "threshold": 0.1,
+        "train_time_s": 0.25
+      }
+    },
+    {
+      "name": "Logistic Regression",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "support_positive": 10,
+        "support_total": 10,
+        "pr_auc": 1.0,
+        "threshold": 0.1,
+        "train_time_s": 0.01
+      }
+    },
+    {
+      "name": "Random Forest",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "support_positive": 10,
+        "support_total": 10,
+        "pr_auc": 1.0,
+        "threshold": 0.15,
+        "train_time_s": 0.14
+      }
+    },
+    {
+      "name": "GRU (no graph)",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "tn": 6,
+        "support_positive": 30,
+        "support_total": 36,
+        "pr_auc": 1.0,
+        "threshold": 0.1,
+        "train_time_s": 27.99
+      }
+    },
+    {
+      "name": "GCN",
+      "metrics": {
+        "accuracy": 0.2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 48,
+        "tn": 12,
+        "support_positive": 48,
+        "support_total": 60,
+        "pr_auc": 0.7196,
+        "threshold": 0.1,
+        "train_time_s": 4.16
+      }
+    },
+    {
+      "name": "GCN-GRU (TemporalGNN)",
+      "metrics": {
+        "accuracy": 0.7222,
+        "precision": 0.8846,
+        "recall": 0.7667,
+        "f1": 0.8214,
+        "tp": 23,
+        "fp": 3,
+        "fn": 7,
+        "tn": 3,
+        "support_positive": 30,
+        "support_total": 36,
+        "pr_auc": 0.8413,
+        "threshold": 0.1,
+        "train_time_s": 37.24
+      }
+    }
+  ]
+}
