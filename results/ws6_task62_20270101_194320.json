@@ -1,0 +1,29 @@
+{
+  "client_specializations": {
+    "operator_a": [
+      "latency_50ms"
+    ],
+    "operator_b": [
+      "packet_loss_10"
+    ],
+    "operator_c": [
+      "packet_loss_30"
+    ],
+    "operator_d": [
+      "packet_loss_50"
+    ],
+    "operator_e": [
+      "normal",
+      "recovery"
+    ]
+  },
+  "dirichlet_alpha_values": [
+    0.1,
+    0.5,
+    1.0
+  ],
+  "federation_hypothesis": {
+    "statement": "Federated learning should outperform local-only on unseen fault types",
+    "reasoning": "By combining expertise from all clients, global model learns generalizable patterns"
+  }
+}

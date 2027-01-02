@@ -1,0 +1,153 @@
+{
+  "task_61": {
+    "name": "Federated Client Architecture",
+    "architecture": "horizontal_fl",
+    "num_topologies": 5,
+    "topologies": [
+      {
+        "operator_id": "operator_a",
+        "topology_name": "optical_heavy",
+        "num_nodes": 6,
+        "num_links": 5,
+        "redundancy": 0.0,
+        "fault_types": [
+          "latency_50ms"
+        ]
+      },
+      {
+        "operator_id": "operator_b",
+        "topology_name": "mpls_heavy",
+        "num_nodes": 8,
+        "num_links": 10,
+        "redundancy": 0.3,
+        "fault_types": [
+          "packet_loss_10"
+        ]
+      },
+      {
+        "operator_id": "operator_c",
+        "topology_name": "datacenter",
+        "num_nodes": 10,
+        "num_links": 15,
+        "redundancy": 0.6,
+        "fault_types": [
+          "packet_loss_30"
+        ]
+      },
+      {
+        "operator_id": "operator_d",
+        "topology_name": "application",
+        "num_nodes": 12,
+        "num_links": 20,
+        "redundancy": 0.8,
+        "fault_types": [
+          "packet_loss_50"
+        ]
+      },
+      {
+        "operator_id": "operator_e",
+        "topology_name": "recovery",
+        "num_nodes": 15,
+        "num_links": 25,
+        "redundancy": 1.0,
+        "fault_types": [
+          "normal",
+          "recovery"
+        ]
+      }
+    ]
+  },
+  "task_62": {
+    "name": "Non-IID Client Setup",
+    "client_specializations": {
+      "operator_a": [
+        "latency_50ms"
+      ],
+      "operator_b": [
+        "packet_loss_10"
+      ],
+      "operator_c": [
+        "packet_loss_30"
+      ],
+      "operator_d": [
+        "packet_loss_50"
+      ],
+      "operator_e": [
+        "normal",
+        "recovery"
+      ]
+    },
+    "dirichlet_alpha_values": [
+      0.1,
+      0.5,
+      1.0
+    ]
+  },
+  "task_63": {
+    "name": "FL Experiment Grid",
+    "algorithms": [
+      "FedAvg",
+      "FedProx",
+      "SCAFFOLD"
+    ],
+    "num_rounds": [
+      100,
+      150,
+      200
+    ],
+    "clients": [
+      3,
+      4,
+      5
+    ],
+    "local_epochs": [
+      1,
+      5
+    ],
+    "dirichlet_alpha": [
+      0.1,
+      0.5,
+      1.0
+    ],
+    "num_seeds": 5
+  },
+  "task_64": {
+    "name": "Differential Privacy Evaluation",
+    "epsilon_values": [
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "delta": 1e-05,
+    "grad_norm_bound": 1.0,
+    "description": "Privacy sweep with DP parameters computed per epsilon"
+  },
+  "task_65": {
+    "name": "Threat Model",
+    "adversaries": [
+      "honest_but_curious_server",
+      "eavesdropper",
+      "outsider"
+    ],
+    "protected": [
+      "raw_telemetry",
+      "individual_updates",
+      "local_data_distribution"
+    ],
+    "not_protected": [
+      "malicious_clients",
+      "poisoning",
+      "model_inversion"
+    ]
+  },
+  "task_66": {
+    "name": "Membership Inference Attack",
+    "description": "Test whether DP improves privacy against MIA"
+  },
+  "task_67": {
+    "name": "Communication Cost Analysis",
+    "model_parameters": 5000,
+    "bytes_per_float32": 4
+  }
+}

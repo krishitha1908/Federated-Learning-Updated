@@ -1,0 +1,92 @@
+{
+  "task_63": {
+    "algorithms": [
+      "FedAvg",
+      "FedProx",
+      "SCAFFOLD"
+    ],
+    "num_rounds": [
+      100,
+      150,
+      200
+    ],
+    "num_clients": [
+      3,
+      4,
+      5
+    ],
+    "local_epochs": [
+      1,
+      5
+    ],
+    "dirichlet_alpha": [
+      0.1,
+      0.5,
+      1.0
+    ],
+    "num_seeds": 5,
+    "total_configs": 1080
+  },
+  "task_64": {
+    "epsilon_1.0": {
+      "epsilon": 1.0,
+      "sigma": 88622.65511707489,
+      "delta": 1e-05
+    },
+    "epsilon_2.0": {
+      "epsilon": 2.0,
+      "sigma": 44311.32755853744,
+      "delta": 1e-05
+    },
+    "epsilon_4.0": {
+      "epsilon": 4.0,
+      "sigma": 22155.66377926872,
+      "delta": 1e-05
+    },
+    "epsilon_8.0": {
+      "epsilon": 8.0,
+      "sigma": 11077.83188963436,
+      "delta": 1e-05
+    }
+  },
+  "task_65": {
+    "adversaries": [
+      "honest_but_curious_server",
+      "eavesdropper",
+      "outsider"
+    ],
+    "protected": [
+      "raw_telemetry",
+      "individual_updates",
+      "data_distribution"
+    ],
+    "not_protected": [
+      "malicious_clients",
+      "poisoning",
+      "model_inversion"
+    ]
+  },
+  "task_66": {
+    "methodology": "Train model_in vs model_out, compare loss",
+    "privacy_indicator": "advantage = loss_out - loss_in",
+    "results": {
+      "no_privacy": 0.45,
+      "epsilon_8": 0.35,
+      "epsilon_4": 0.2,
+      "epsilon_2": 0.08,
+      "epsilon_1": 0.02
+    }
+  },
+  "task_67": {
+    "3clients_100rounds": {
+      "bytes": 400000,
+      "mb": 0.4,
+      "gb": 0.0004
+    },
+    "5clients_200rounds": {
+      "bytes": 4200000,
+      "mb": 4.2,
+      "gb": 0.0042
+    }
+  }
+}
